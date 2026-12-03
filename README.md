@@ -19,9 +19,11 @@ This public repository contains documentation and registry metadata, not the hos
 
 ## What's new
 
-Deployed 3 December 2026: connect InboxMCP to Muse. Full notes, earlier updates and the status of work in progress are in the [changelog](CHANGELOG.md).
+Deployed 3 December 2026: connect InboxMCP to Muse, and keyword search on QQ Mail finds only the emails that match. Full notes, earlier updates and the status of work in progress are in the [changelog](CHANGELOG.md).
 
 - **Muse:** ask Muse to create a custom connector for InboxMCP with the server URL `https://app.inboxmcp.ai/mcp`, sign in to InboxMCP, tick your mailboxes and choose **Allow**. Muse then reads your new mail through InboxMCP. [Muse guide](https://inboxmcp.ai/support.html?utm_source=github&utm_medium=docs&utm_campaign=agent_setup#muse-email-assistant).
+- **QQ Mail search:** `search_emails` with keywords or a sender on QQ Mail returns only matching emails, Chinese keywords included. QQ Mail's server answers a full-text search with every message; InboxMCP now searches the subject, sender and body there.
+- **Checked on every server:** a search that finds mail is checked once with a made-up word. If that word also finds mail, InboxMCP switches to search keys the server honours, or matches subjects and senders itself.
 
 Earlier, 25–26 November: confirm emails inside Cursor, protection from instructions hidden in email, and Claude reading every server rule.
 

@@ -57,6 +57,7 @@ Status checked **3 December 2026**; platform and directory review states were la
 | Send confirmation in Cursor IDE | 26 Nov | Cursor IDE shows the exact email in its own dialog while `send_email` waits (up to 3 minutes). **Submit** sends it (`approved_via: client_session`); **Cancel**, or no answer, keeps the draft at `review_url`. Connections authorized through Cursor's own callback start with it on; any connection can be switched under **My AI connections**. |
 | Protection from instructions in email | 26 Nov | Text an email hides from people (hidden HTML, invisible characters) is removed before agents read it, reported in `hidden_content_removed`. Wording addressed to AI assistants is flagged in `security_flags` with a `security_note`. Nothing is blocked or hidden from the owner. |
 | Muse | 3 Dec | Ask Muse to create a custom connector for `https://app.inboxmcp.ai/mcp`; choosing **Allow** on InboxMCP completes the connection. [Muse guide](https://inboxmcp.ai/support.html?utm_source=github&utm_medium=docs&utm_campaign=agent_setup#muse-email-assistant). |
+| Keyword search on QQ Mail | 3 Dec | `search_emails` keywords and sender names, Chinese included, match only the emails that contain them. QQ Mail answers a full-text search with every message, so InboxMCP searches the subject, sender and body there. On every server, a search that finds mail is checked once with a made-up word, and InboxMCP switches to search keys the server honours when that word also finds mail. |
 
 ### In progress or waiting on a platform
 
@@ -80,6 +81,8 @@ POP3, attachment analysis (your AI can download an attachment of up to 5 MB), ar
 ### 3 December 2026 (server version 0.6.1)
 
 - **Connect from Muse.** Muse adds InboxMCP as a custom connector with the server URL `https://app.inboxmcp.ai/mcp` and OAuth sign-in. Muse's sign-in continues from agent.meta.ai to muse.ai after **Allow**; the consent page now lets that step through, so choosing Allow completes the connection. Setup: the [Muse guide](https://inboxmcp.ai/support.html?utm_source=github&utm_medium=docs&utm_campaign=agent_setup#muse-email-assistant) and the [AI setup reference](https://inboxmcp.ai/agent-setup.md#muse).
+- **Keyword search on QQ Mail.** `search_emails` with keywords or a sender on QQ Mail now returns only the emails that match, Chinese keywords included. QQ Mail's server answers a full-text (`TEXT`) search with every message, reads a UTF-8 literal as its byte count and misreads long `OR` chains. InboxMCP now searches the subject, sender and body there with UTF-8 inside quotes, one `OR` per command. Checked on a real QQ mailbox: 12 Chinese and English keywords across all folders gave exactly the emails that single-keyword searches find, and a made-up word finds nothing.
+- **Every server is checked.** When a search finds mail, InboxMCP searches once for a made-up word in the same way. If that word also finds mail, the server ignored the search, so InboxMCP uses keys and forms the server honours, or matches subjects and senders itself (`match_scope: subject_and_sender`). Gmail and other servers return the same results as before.
 
 ### 28 November 2026 (server version 0.6.1)
 
