@@ -1,6 +1,6 @@
 # What's new and feature status
 
-InboxMCP is a hosted service, so updates reach every account when they are deployed; there is nothing to install or upgrade. The MCP server reports version **0.6.1** since 26 November (0.6.0 from 24 November; the changes between 10 October and then were deployed under 0.4.0). This repository holds documentation only, not the server's source code.
+InboxMCP is a hosted service, so updates reach every account when they are deployed; there is nothing to install or upgrade. The MCP server reports version **0.7.0** since 3 December (0.6.1 from 26 November, 0.6.0 from 24 November; the changes between 10 October and then were deployed under 0.4.0). This repository holds documentation only, not the server's source code.
 
 Status checked **3 December 2026**; platform and directory review states were last checked on 24 November. Platform and directory review states keep the date of their last recorded check. Nothing here implies approval or endorsement by a platform.
 
@@ -59,6 +59,7 @@ Status checked **3 December 2026**; platform and directory review states were la
 | ChatGPT dots use the InboxMCP plugin | 3 Dec | Dots are included in ChatGPT Plus, Pro, Business Standard and Business Premium and use the plugins installed in the ChatGPT account, so a dot reads the mailboxes you authorize through the InboxMCP plugin from the ChatGPT directory. No custom MCP server is needed. [Dot guide](https://inboxmcp.ai/support.html?utm_source=github&utm_medium=docs&utm_campaign=agent_setup#chatgpt-dot-email-assistant) |
 | Muse | 3 Dec | Ask Muse to create a custom connector for `https://app.inboxmcp.ai/mcp`; choosing **Allow** on InboxMCP completes the connection. [Muse guide](https://inboxmcp.ai/support.html?utm_source=github&utm_medium=docs&utm_campaign=agent_setup#muse-email-assistant). |
 | Keyword search on QQ Mail | 3 Dec | `search_emails` keywords and sender names, Chinese included, match only the emails that contain them. QQ Mail answers a full-text search with every message, so InboxMCP searches the subject, sender and body there. On every server, a search that finds mail is checked once with a made-up word, and InboxMCP switches to search keys the server honours when that word also finds mail. |
+| Long-term records (server 0.7.0) | 3 Dec | The owner's memory across AI apps: items, due dates, cases with checklists and notes, each with its source, read by every AI connection with `records:read`. Due dates come back as reminders with email checks; an insurance template keeps answers to facts. Four tools (24 in total), `records:read` / `records:write`, prompt `keep_insurance_records`, dashboard card. Free for 3 months from an account's first record, then part of Plus and Pro. |
 
 ### In progress or waiting on a platform
 
@@ -78,6 +79,15 @@ Status checked **3 December 2026**; platform and directory review states were la
 POP3, attachment analysis (your AI can download an attachment of up to 5 MB), arbitrary sender addresses and autonomous sending without owner confirmation.
 
 ## Release notes
+
+### 3 December 2026 (server version 0.7.0): long-term records
+
+- **Long-term records.** AI apps lose their own memory and keep it to themselves, so InboxMCP now keeps long-term records for the owner. A record is something the owner holds (an insurance policy, subscription or contract), a due date (a premium, renewal or deadline, optionally repeating monthly, quarterly, half-yearly or yearly), a case such as a claim with its document checklist, or a note. Each keeps its sources: an email the connection may read, a document, or the owner. Record content is encrypted; records refuse web addresses, full card numbers and Singapore or Hong Kong identity numbers. Every AI connection with `records:read` reads the same records.
+- **Four tools and a prompt.** `get_record_guide` (general rules; `topic` `insurance` adds the facts-only insurance rules, a record template and a notice in English, Simplified and Traditional Chinese and Spanish), `list_records`, `save_record` and `delete_record`; the `keep_insurance_records` prompt finds policies and premiums in the owner's mail and saves them. 24 tools in total.
+- **Reminders with email checks.** `get_email_monitor_state` and `claim_email_batch` include `reminders` for due records, with `today`. `notify_owner` is true once per stage for each connection: entering the window (14 days before by default), 7, 3 and 1 days, the day, and every 3 days for the first 30 days overdue. Marking a repeating record done keeps that payment in its history and moves it to the next date on the same day of the month; `done` with `repeat` `none` ends it.
+- **Dashboard.** A **Long-term records** card shows records by what is coming up, what you hold, cases and notes; you can correct them (including whether they repeat), export them as JSON and delete them.
+- **Plans.** Every account saves records free for 3 calendar months from its first saved record; after that, creating or changing records needs Plus or Pro. Reading, reminders, marking done, the owner's corrections and deleting always work.
+- **Permissions and policies.** New `records:read` and `records:write` permissions start ticked on the consent page; an existing connection gains them by reconnecting. The [service privacy notice](https://app.inboxmcp.ai/privacy) and [terms](https://inboxmcp.ai/terms) have new sections on long-term records, in English, Chinese and Spanish.
 
 ### 3 December 2026 (server version 0.6.1)
 

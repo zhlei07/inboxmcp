@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.zhlei07/inboxmcp",
   "title": "inboxmcp",
-  "description": "Your AI reads and watches every inbox, and replies like your mail app once you confirm each email.",
-  "version": "0.6.1",
+  "description": "Your AI reads and watches every inbox, replies once you confirm, and keeps long-term records.",
+  "version": "0.7.0",
   "websiteUrl": "https://inboxmcp.ai",
   "repository": {
     "url": "https://github.com/zhlei07/inboxmcp",
