@@ -19,13 +19,12 @@ This public repository contains documentation and registry metadata, not the hos
 
 ## What's new
 
-Deployed 3 December 2026, server 0.7.0: **long-term records**, the owner's memory across AI apps. Full notes, earlier updates and the status of work in progress are in the [changelog](CHANGELOG.md).
+Deployed 3 December 2026, server 0.7.0: **search sent mail**. Full notes, earlier updates and the status of work in progress are in the [changelog](CHANGELOG.md).
 
-- **Long-term records:** ask your AI to remember a policy, a subscription, a contract, a due date or a claim checklist, and InboxMCP keeps it with the email or document it came from. Every AI app you connect with the records permissions reads the same records, so a new chat or a different AI app can look up what you asked it to remember. Four tools: `list_records`, `save_record`, `delete_record` and `get_record_guide`. [AI setup reference](https://inboxmcp.ai/agent-setup.md)
-- **Reminders in your AI:** due records come back as `reminders` with your AI's email checks: from 14 days before (adjustable), again at 7, 3 and 1 days, on the day and while overdue, each time once. Mark a yearly premium paid and it moves to next year.
-- **Insurance template:** `get_record_guide` with `topic` `insurance` gives your AI the rules for policies, premiums and claims: facts from your documents and mail, claim documents as the policy requires, and a notice at the end of each answer. The new `keep_insurance_records` prompt starts it.
-- **Yours to see and change:** the dashboard's **Long-term records** card shows, corrects, exports (JSON) and deletes every record. Free for 3 months from an account's first record, then part of Plus and Pro.
-- **New permissions:** `records:read` and `records:write`, ticked on the consent page. Reconnect an existing AI connection once to add them.
+- **Search sent mail:** `search_emails` now searches the Sent folder too, so your AI can find what you sent someone: a quote, a reply to a client or the file you attached. It covers every folder except Drafts.
+- **Only what you sent:** `folders: "sent"` searches sent mail alone. Each result lists its `recipients`, and a name or address as a keyword finds every email sent to that person. Works with IMAP mailboxes (Gmail, QQ, 163, Aliyun, Tencent Exmail and others) and Outlook.
+
+Earlier, 3 December: **long-term records** (server 0.7.0), the owner's memory across AI apps: policies, subscriptions, due dates and claim checklists saved with their source, read by every connected AI app, with reminders before each due date. Four tools: `list_records`, `save_record`, `delete_record` and `get_record_guide`.
 
 Earlier, 3 December: ChatGPT dots use the InboxMCP plugin from the ChatGPT directory, a guide for ChatGPT with Tencent Exmail, connect InboxMCP to Muse, and keyword search on QQ Mail finds only the emails that match.
 
@@ -132,7 +131,7 @@ Tool names may be namespaced by the client. Discover actual schemas before calli
 | `get_email_event` | One event's metadata and legacy receipt |
 | `read_email` | Authorized plain-text mail, content status and saved preferences |
 | `get_email_context` | Event, mail and preferences together |
-| `search_emails` | Search the whole history of authorized mailboxes at the provider by keyword, sender and date; read-only |
+| `search_emails` | Search the whole history of authorized mailboxes at the provider by keyword, sender and date, sent mail included (`folders` `sent` for only what you sent, with recipients); read-only |
 | `read_search_result` | One search result's full text, recipients and attachment list from the provider, with a view link when InboxMCP retains a copy |
 | `fetch_attachment` | Download one attachment of a search result, up to 5 MB |
 | `get_email_monitor_state` | This connection's progress, collection health and pending count |

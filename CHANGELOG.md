@@ -27,7 +27,7 @@ Status checked **3 December 2026**; platform and directory review states were la
 | Outlook and Microsoft 365 with Microsoft sign-in | 17 Oct | **Connect Outlook / Microsoft 365** in the dashboard; no app password. Work tenants may need their administrator's approval. New mail is collected about every minute. |
 | Change an AI connection's mailboxes in place | 17 Oct | Tick or untick mailboxes under AI connections; the agent sees the change on its next request, without reconnecting. |
 | Collection and sending on by default | 13 Oct | A newly added IMAP mailbox starts collecting and, after a verified SMTP sign-in with the same login, can send. Either can be unticked before saving. Existing mailboxes keep their settings and get one-click buttons. |
-| History search and attachment download | 23 Oct | `search_emails`, `read_search_result` and `fetch_attachment` (up to 5 MB). Every folder except Sent and Drafts is searched at the provider. 17 MCP tools in total. |
+| History search and attachment download | 23 Oct | `search_emails`, `read_search_result` and `fetch_attachment` (up to 5 MB). Every folder except Drafts is searched at the provider (Sent since 3 December). 17 MCP tools in total. |
 | Grok Bot sign-in fix | 28 Oct | Clicking Allow in Grok Bot completes the connection. |
 | ChatGPT plugin directory | 29 Oct | Public plugin; version 0.6.0 (20 tools; four skills: check email, search email history, draft a reply, setup) published 24 November, with each email confirmed on a card in the conversation. [ChatGPT guide](https://inboxmcp.ai/support?utm_source=github&utm_medium=docs&utm_campaign=agent_setup#chatgpt-email-assistant). |
 | Problems reported once, only when they persist | 29 Oct | A collection error reaches the AI after about 10 minutes of failed polls (a refused login after 3), flagged `notify_owner` once and again after 24 hours if unresolved. |
@@ -59,6 +59,7 @@ Status checked **3 December 2026**; platform and directory review states were la
 | ChatGPT dots use the InboxMCP plugin | 3 Dec | Dots are included in ChatGPT Plus, Pro, Business Standard and Business Premium and use the plugins installed in the ChatGPT account, so a dot reads the mailboxes you authorize through the InboxMCP plugin from the ChatGPT directory. No custom MCP server is needed. [Dot guide](https://inboxmcp.ai/support.html?utm_source=github&utm_medium=docs&utm_campaign=agent_setup#chatgpt-dot-email-assistant) |
 | Muse | 3 Dec | Ask Muse to create a custom connector for `https://app.inboxmcp.ai/mcp`; choosing **Allow** on InboxMCP completes the connection. [Muse guide](https://inboxmcp.ai/support.html?utm_source=github&utm_medium=docs&utm_campaign=agent_setup#muse-email-assistant). |
 | Keyword search on QQ Mail | 3 Dec | `search_emails` keywords and sender names, Chinese included, match only the emails that contain them. QQ Mail answers a full-text search with every message, so InboxMCP searches the subject, sender and body there. On every server, a search that finds mail is checked once with a made-up word, and InboxMCP switches to search keys the server honours when that word also finds mail. |
+| Search sent mail | 3 Dec | `search_emails` also searches the Sent folder, so your AI can find what you sent someone: a quote, a reply or a file. `folders` `sent` searches only sent mail, with each result's `recipients`, and keywords match recipients too; `received` leaves Sent out. IMAP (Gmail, QQ, 163, Aliyun, Exmail and others) and Outlook. |
 | Long-term records (server 0.7.0) | 3 Dec | The owner's memory across AI apps: items, due dates, cases with checklists and notes, each with its source, read by every AI connection with `records:read`. Due dates come back as reminders with email checks; an insurance template keeps answers to facts. Four tools (24 in total), `records:read` / `records:write`, prompt `keep_insurance_records`, dashboard card. Free for 3 months from an account's first record, then part of Plus and Pro. |
 
 ### In progress or waiting on a platform
@@ -79,6 +80,12 @@ Status checked **3 December 2026**; platform and directory review states were la
 POP3, attachment analysis (your AI can download an attachment of up to 5 MB), arbitrary sender addresses and autonomous sending without owner confirmation.
 
 ## Release notes
+
+### 3 December 2026 (server version 0.7.0): search sent mail
+
+- **Search sent mail.** `search_emails` now searches the Sent folder too, so your AI can find what you sent someone: last month's quote, a reply to a client or the file you attached. It covers every folder except Drafts; Sent comes after the folders mail arrives in and before Spam and Trash. On Gmail, All Mail already holds sent mail.
+- **Only sent mail.** `folders: "sent"` searches the Sent folder alone. Each result also lists `recipients`, and a keyword matches the people the mail went to, so a name or address finds every email sent to them. `folders: "received"` leaves Sent out. `read_search_result` and `fetch_attachment` open sent results as they open received ones.
+- **Every provider.** IMAP servers with full-text search match recipients themselves. Where a server does not search its Sent folder (QQ Mail) or any text (Aliyun), InboxMCP matches subjects, senders and recipients itself. Outlook and Microsoft 365 search Sent Items through Microsoft Graph. Checked on live Aliyun, QQ Mail and Outlook mailboxes and in ChatGPT.
 
 ### 3 December 2026 (server version 0.7.0): long-term records
 
