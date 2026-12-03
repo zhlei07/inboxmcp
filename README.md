@@ -22,7 +22,7 @@ This public repository contains documentation and registry metadata, not the hos
 Deployed 3 December 2026, server 0.7.0: **search sent mail**. Full notes, earlier updates and the status of work in progress are in the [changelog](CHANGELOG.md).
 
 - **Search sent mail:** `search_emails` now searches the Sent folder too, so your AI can find what you sent someone: a quote, a reply to a client or the file you attached. It covers every folder except Drafts.
-- **Only what you sent:** `folders: "sent"` searches sent mail alone. Each result lists its `recipients`, and a name or address as a keyword finds every email sent to that person. Works with IMAP mailboxes (Gmail, QQ, 163, Aliyun, Tencent Exmail and others) and Outlook.
+- **Only what you sent:** `folders: "sent"` searches sent mail alone. Each result lists its `recipients`, and a name or address as a keyword finds every email sent to that person. Works with IMAP mailboxes such as Gmail, QQ Mail and Aliyun, and with Outlook.
 
 Earlier, 3 December: **long-term records** (server 0.7.0), the owner's memory across AI apps: policies, subscriptions, due dates and claim checklists saved with their source, read by every connected AI app, with reminders before each due date. Four tools: `list_records`, `save_record`, `delete_record` and `get_record_guide`.
 
