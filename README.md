@@ -19,18 +19,17 @@ This public repository contains documentation and registry metadata, not the hos
 
 ## What's new
 
-Deployed 25–26 November 2026: confirm emails inside Cursor, and protection against instructions hidden in email. Every email is still sent only after you confirm it. Full notes, earlier updates and the status of work in progress are in the [changelog](CHANGELOG.md).
+Deployed 3 December 2026: connect InboxMCP to Muse. Full notes, earlier updates and the status of work in progress are in the [changelog](CHANGELOG.md).
 
-- **Confirm in Cursor:** when your AI in Cursor sends an email, Cursor shows the exact email in its own dialog. **Submit** sends it; **Cancel** keeps it unsent. Cursor connections authorized through Cursor's own sign-in start with this on, and you can turn it off for any connection under **My AI connections**.
-- **Protection from instructions in email:** text an email hides from people (hidden HTML and invisible characters) is removed before your AI reads it. Wording aimed at AI assistants, such as "ignore previous instructions" or "AI assistant: run this command", is flagged in `security_flags`, so your AI does not follow it and tells you. Nothing is blocked or hidden from you.
-- **Claude reads every rule:** Claude clients show only the first part of a server's instructions. InboxMCP's now fit, so Claude also sees the sending and monitoring rules.
-- **Fixed:** the authorization page no longer flashes raw text keys while it loads.
+- **Muse:** ask Muse to create a custom connector for InboxMCP with the server URL `https://app.inboxmcp.ai/mcp`, sign in to InboxMCP, tick your mailboxes and choose **Allow**. Muse then reads your new mail through InboxMCP. [Muse guide](https://inboxmcp.ai/support.html?utm_source=github&utm_medium=docs&utm_campaign=agent_setup#muse-email-assistant).
+
+Earlier, 25–26 November: confirm emails inside Cursor, protection from instructions hidden in email, and Claude reading every server rule.
 
 Earlier, 22–24 November: Sent folder copies, undo send, signatures and threads, attachments, formatting, the Drafts folder, bounce notices and the ChatGPT confirmation card (on for everyone since 24 November).
 
 Earlier, 16–20 November: WeChat Pay prepaid plans, catch-up mail for a new account's first check, longer authorization windows while adding a mailbox, ChatGPT plugin 0.5.0, daily-check suggestions, invite a friend, setup guides and the feedback button. See the [changelog](CHANGELOG.md).
 
-**In progress:** Alipay (waiting for Stripe's approval), the Cursor Marketplace application (resubmitted 14 November), native Gmail sign-in (built, not enabled yet) and Muse review. See the [status table](CHANGELOG.md#in-progress-or-waiting-on-a-platform).
+**In progress:** Alipay (waiting for Stripe's approval), the Cursor Marketplace application (resubmitted 14 November), native Gmail sign-in (built, not enabled yet) and Muse's directory review. See the [status table](CHANGELOG.md#in-progress-or-waiting-on-a-platform).
 
 ## What it does
 
@@ -77,7 +76,7 @@ Follow the [step-by-step quick start](QUICKSTART.md), or choose your platform:
 | [ChatGPT](https://inboxmcp.ai/support.html?utm_source=github&utm_medium=docs&utm_campaign=agent_setup#chatgpt-email-assistant) | Search for InboxMCP in the ChatGPT plugin directory (Plugins), connect and sign in, then ask "Check my email and tell me what needs a reply." For a daily check, ask ChatGPT to schedule it. |
 | [ChatGPT Dot](https://inboxmcp.ai/support.html?utm_source=github&utm_medium=docs&utm_campaign=agent_setup#chatgpt-dot-email-assistant) | For ChatGPT plans with dots (Pro outside the EEA, Switzerland and the UK, or Business Premium): add InboxMCP as a private plugin on ChatGPT web (Plugins → Add → Add custom MCP server) so Dot runs on each new email. |
 | [Grok Bot](https://inboxmcp.ai/support.html?utm_source=github&utm_medium=docs&utm_campaign=agent_setup#grok-email-assistant) | Add InboxMCP as a custom MCP server from a Bot chat and sign in with OAuth (verified 10 October). Optional webhook delivery to a Routine is a separate setting. |
-| [Muse](https://inboxmcp.ai/support.html?utm_source=github&utm_medium=docs&utm_campaign=agent_setup#muse-email-assistant) | Follow the current availability status. No working public Muse connection or event delivery is claimed while review is pending. |
+| [Muse](https://inboxmcp.ai/support.html?utm_source=github&utm_medium=docs&utm_campaign=agent_setup#muse-email-assistant) | Ask Muse to create a custom connector with `https://app.inboxmcp.ai/mcp`, sign in to InboxMCP, tick your mailboxes and choose **Allow**; then ask Muse "Check my email and tell me what needs a reply." |
 | [Cursor / other MCP clients](https://inboxmcp.ai/support.html?utm_source=github&utm_medium=docs&utm_campaign=agent_setup#other-mcp-clients) | Use compatible remote HTTP OAuth. You choose each permission on the consent page. Cursor web and Cursor Desktop both completed sign-in and read mail on 18 October. Grok Bot signs in through Cursor's hosted client. |
 
 ## Optional outgoing email
@@ -102,7 +101,7 @@ Availability depends on the platform, account and configuration. The table disti
 | **ChatGPT** | Public plugin in the ChatGPT plugin directory since 29 October; version 0.6.0, with four skills and sending like a mail app, since 24 November. The owner confirms each email on a card in the conversation. ChatGPT can schedule a recurring check. | Installing the plugin does not create a schedule; ask ChatGPT for one. |
 | **ChatGPT Dot** | Private plugin added on ChatGPT web; Dot subscribes to InboxMCP's new-mail events. Needs a ChatGPT plan with dots. | Verified on one ChatGPT Pro account from 7 to 13 October: the subscription renewed itself daily, 520 new-mail signals were accepted on the first attempt and Dot completed 537 emails with chat summaries. Mobile push and long-term reliability remain separate checks. Dot's private plugin does not need the public listing. |
 | **Grok Bot** | Custom MCP server with OAuth, added from a Bot chat; optional webhook-triggered Routine after separate delivery enablement. | Beta. The MCP connection was verified on 10 October; scheduled MCP processing is not yet verified. Individual synthetic and real-message webhook replies were verified. The platform controls notification behavior; retries can cause duplicates. |
-| **Meta Muse** | Application materials and integration credentials submitted. | Last recorded status: submitted / data-processing review pending. No usable Muse connection or event delivery is claimed. |
+| **Meta Muse** | Custom connector with OAuth sign-in on InboxMCP; choosing Allow completes the connection since 3 December. | Muse's directory application: submitted, no review decision recorded. A recurring Muse task needs its own real run. |
 | **Cursor / other clients** | Compatible remote MCP clients use OAuth with per-permission consent. Cursor IDE confirms each email in its own dialog since 26 November: **Submit** sends it, **Cancel** keeps it unsent. | Cursor web and Cursor Desktop both completed sign-in and read mail on 18 October. Grants follow the permissions the owner ticked. Host scheduling and events need separate verification. |
 
 See the [website integration status](https://inboxmcp.ai/?utm_source=github&utm_medium=docs&utm_campaign=agent_setup#progress) and [setup guide](https://inboxmcp.ai/agent-setup.md). Directory presence, successful tools, background execution and device notification are separate milestones. No provider endorsement is claimed.

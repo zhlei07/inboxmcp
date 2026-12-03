@@ -2,7 +2,7 @@
 
 InboxMCP is a hosted service, so updates reach every account when they are deployed; there is nothing to install or upgrade. The MCP server reports version **0.6.1** since 26 November (0.6.0 from 24 November; the changes between 10 October and then were deployed under 0.4.0). This repository holds documentation only, not the server's source code.
 
-Status checked **26 November 2026**; platform and directory review states were last checked on 24 November. Platform and directory review states keep the date of their last recorded check. Nothing here implies approval or endorsement by a platform.
+Status checked **3 December 2026**; platform and directory review states were last checked on 24 November. Platform and directory review states keep the date of their last recorded check. Nothing here implies approval or endorsement by a platform.
 
 ## Feature status
 
@@ -56,6 +56,7 @@ Status checked **26 November 2026**; platform and directory review states were l
 | WeChat Pay prepaid plans | 20 Nov | Plus ¥45/month, ¥240 for 6 months or ¥450/year; Pro ¥75/month, ¥400 for 6 months or ¥750/year, on a Stripe-hosted page. The dashboard shows each longer period's monthly equivalent and saving. One-time, never renews; a second purchase starts when the current period ends. |
 | Send confirmation in Cursor IDE | 26 Nov | Cursor IDE shows the exact email in its own dialog while `send_email` waits (up to 3 minutes). **Submit** sends it (`approved_via: client_session`); **Cancel**, or no answer, keeps the draft at `review_url`. Connections authorized through Cursor's own callback start with it on; any connection can be switched under **My AI connections**. |
 | Protection from instructions in email | 26 Nov | Text an email hides from people (hidden HTML, invisible characters) is removed before agents read it, reported in `hidden_content_removed`. Wording addressed to AI assistants is flagged in `security_flags` with a `security_note`. Nothing is blocked or hidden from the owner. |
+| Muse | 3 Dec | Ask Muse to create a custom connector for `https://app.inboxmcp.ai/mcp`; choosing **Allow** on InboxMCP completes the connection. [Muse guide](https://inboxmcp.ai/support.html?utm_source=github&utm_medium=docs&utm_campaign=agent_setup#muse-email-assistant). |
 
 ### In progress or waiting on a platform
 
@@ -66,7 +67,7 @@ Status checked **26 November 2026**; platform and directory review states were l
 | Native Gmail sign-in | Built and tested with synthetic provider responses. **Not enabled in production.** (Microsoft sign-in is live since 17 October.) | Google app registration and review, followed by real authorization, collection and refresh tests. Until then, Gmail uses IMAP with an app password. |
 | Cursor Marketplace | Cursor web and Cursor Desktop both completed sign-in and read mail on 18 October. Not listed yet; the application was resubmitted on 14 November with a plugin package (17 tools, three skills). | The marketplace decision. |
 | Grok Bot scheduled processing | The MCP connection works (10 October). The optional webhook Routine has passed single synthetic and real replies. | A Routine or schedule that calls InboxMCP tools unattended, and batch delivery. |
-| Meta Muse | Application materials submitted; no review decision as of 14 November. No Muse connection is available yet. | Muse's review and an official event contract. |
+| Meta Muse | Connects as a custom connector (live, see above). Directory application submitted; no review decision as of 14 November. | Muse's directory review and an official event contract. |
 | Claude wake-on-arrival | Not available on ordinary Claude plans. Scheduled tasks are the supported route. | A platform feature for arrival-triggered runs. |
 | Community directory | Glama is healthy (checked 14 November). InboxMCP was added to [awesome-remote-mcp-servers](https://github.com/punkpeye/awesome-remote-mcp-servers) on 15 October (PR #1126), but the entry is no longer in the list (checked 26 November). | A new submission, if wanted. |
 
@@ -75,6 +76,10 @@ Status checked **26 November 2026**; platform and directory review states were l
 POP3, attachment analysis (your AI can download an attachment of up to 5 MB), arbitrary sender addresses and autonomous sending without owner confirmation.
 
 ## Release notes
+
+### 3 December 2026 (server version 0.6.1)
+
+- **Connect from Muse.** Muse adds InboxMCP as a custom connector with the server URL `https://app.inboxmcp.ai/mcp` and OAuth sign-in. Muse's sign-in continues from agent.meta.ai to muse.ai after **Allow**; the consent page now lets that step through, so choosing Allow completes the connection. Setup: the [Muse guide](https://inboxmcp.ai/support.html?utm_source=github&utm_medium=docs&utm_campaign=agent_setup#muse-email-assistant) and the [AI setup reference](https://inboxmcp.ai/agent-setup.md#muse).
 
 ### 28 November 2026 (server version 0.6.1)
 
