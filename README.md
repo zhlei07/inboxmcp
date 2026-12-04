@@ -19,6 +19,8 @@ This public repository contains documentation and registry metadata, not the hos
 
 ## What's new
 
+Published 4 December 2026: **long-term records in ChatGPT**. Version 0.7.0 of the InboxMCP plugin in the ChatGPT plugin directory includes the four records tools and a long-term records skill, so ChatGPT keeps your policies, subscriptions and due dates and reminds you during the email check. A ChatGPT connection made before then reconnects once to add the records permissions.
+
 Deployed 3 December 2026, server 0.7.0: **search sent mail**. Full notes, earlier updates and the status of work in progress are in the [changelog](CHANGELOG.md).
 
 - **Search sent mail:** `search_emails` now searches the Sent folder too, so your AI can find what you sent someone: a quote, a reply to a client or the file you attached. It covers every folder except Drafts.
@@ -104,7 +106,7 @@ Availability depends on the platform, account and configuration. The table disti
 | Platform | Connection and execution | Verified scope and limits |
 | --- | --- | --- |
 | **Claude** | Published Community connector; compatible Claude Scheduled tasks can poll InboxMCP. | Public directory visibility was confirmed on 4 October; the listing was updated with all 17 tools on 30 October and refreshed with a new description and 19 tools on 24 November. Incoming mail does not directly wake Claude. Set up and verify your scheduled task; new permissions require authorization. |
-| **ChatGPT** | Public plugin in the ChatGPT plugin directory since 29 October; version 0.6.0, with four skills and sending like a mail app, since 24 November. The owner confirms each email on a card in the conversation. ChatGPT can schedule a recurring check. | Installing the plugin does not create a schedule; ask ChatGPT for one. |
+| **ChatGPT** | Public plugin in the ChatGPT plugin directory since 29 October; version 0.7.0, with five skills (check email, search email history, draft a reply, long-term records, setup), all 24 tools and sending like a mail app, since 4 December. The owner confirms each email on a card in the conversation. ChatGPT can schedule a recurring check. | Installing the plugin does not create a schedule; ask ChatGPT for one. |
 | **ChatGPT Dot** | Uses the InboxMCP plugin installed in ChatGPT, in ChatGPT Plus, Pro, Business Standard and Business Premium. Advanced: a private plugin added on ChatGPT web, where Dot subscribes to InboxMCP's new-mail events. | Private-plugin route verified on one ChatGPT Pro account from 7 to 13 October: the subscription renewed itself daily, 520 new-mail signals were accepted on the first attempt and Dot completed 537 emails with chat summaries. Mobile push and long-term reliability remain separate checks. Dot's private plugin does not need the public listing. |
 | **Grok Bot** | Custom MCP server with OAuth, added from a Bot chat; optional webhook-triggered Routine after separate delivery enablement. | Beta. The MCP connection was verified on 10 October; scheduled MCP processing is not yet verified. Individual synthetic and real-message webhook replies were verified. The platform controls notification behavior; retries can cause duplicates. |
 | **Meta Muse** | Custom connector with OAuth sign-in on InboxMCP; choosing Allow completes the connection since 3 December. | Muse's directory application: submitted, no review decision recorded. A recurring Muse task needs its own real run. |

@@ -2,7 +2,7 @@
 
 InboxMCP is a hosted service, so updates reach every account when they are deployed; there is nothing to install or upgrade. The MCP server reports version **0.7.0** since 3 December (0.6.1 from 26 November, 0.6.0 from 24 November; the changes between 10 October and then were deployed under 0.4.0). This repository holds documentation only, not the server's source code.
 
-Status checked **4 December 2026**; platform and directory review states were last checked on 24 November. Platform and directory review states keep the date of their last recorded check. Nothing here implies approval or endorsement by a platform.
+Status checked **4 December 2026**; the ChatGPT plugin's review state was checked on 4 December, other platform and directory review states on 24 November. Platform and directory review states keep the date of their last recorded check. Nothing here implies approval or endorsement by a platform.
 
 ## Feature status
 
@@ -29,7 +29,7 @@ Status checked **4 December 2026**; platform and directory review states were la
 | Collection and sending on by default | 13 Oct | A newly added IMAP mailbox starts collecting and, after a verified SMTP sign-in with the same login, can send. Either can be unticked before saving. Existing mailboxes keep their settings and get one-click buttons. |
 | History search and attachment download | 23 Oct | `search_emails`, `read_search_result` and `fetch_attachment` (up to 5 MB). Every folder except Drafts is searched at the provider (Sent since 3 December). 17 MCP tools in total. |
 | Grok Bot sign-in fix | 28 Oct | Clicking Allow in Grok Bot completes the connection. |
-| ChatGPT plugin directory | 29 Oct | Public plugin; version 0.6.0 (20 tools; four skills: check email, search email history, draft a reply, setup) published 24 November, with each email confirmed on a card in the conversation. [ChatGPT guide](https://inboxmcp.ai/support?utm_source=github&utm_medium=docs&utm_campaign=agent_setup#chatgpt-email-assistant). |
+| ChatGPT plugin directory | 29 Oct | Public plugin; version 0.7.0 (24 tools; five skills: check email, search email history, draft a reply, long-term records, setup) published 4 December, with long-term records and each email confirmed on a card in the conversation. [ChatGPT guide](https://inboxmcp.ai/support?utm_source=github&utm_medium=docs&utm_campaign=agent_setup#chatgpt-email-assistant). |
 | Problems reported once, only when they persist | 29 Oct | A collection error reaches the AI after about 10 minutes of failed polls (a refused login after 3), flagged `notify_owner` once and again after 24 hours if unresolved. |
 | Sliding connection lifetime | 29 Oct | Each token refresh restarts the 30-day window; an idle connection still expires. |
 | Updated Claude directory listing | 30 Oct | All 17 tools and optional owner-confirmed sending; refreshed on 24 November with a new description and 19 tools. |
@@ -60,7 +60,7 @@ Status checked **4 December 2026**; platform and directory review states were la
 | Muse | 3 Dec | Ask Muse to create a custom connector for `https://app.inboxmcp.ai/mcp`; choosing **Allow** on InboxMCP completes the connection. [Muse guide](https://inboxmcp.ai/support.html?utm_source=github&utm_medium=docs&utm_campaign=agent_setup#muse-email-assistant). |
 | Keyword search on QQ Mail | 3 Dec | `search_emails` keywords and sender names, Chinese included, match only the emails that contain them. QQ Mail answers a full-text search with every message, so InboxMCP searches the subject, sender and body there. On every server, a search that finds mail is checked once with a made-up word, and InboxMCP switches to search keys the server honours when that word also finds mail. |
 | Search sent mail | 3 Dec | `search_emails` also searches the Sent folder, so your AI can find what you sent someone: a quote, a reply or a file. `folders` `sent` searches only sent mail, with each result's `recipients`, and keywords match recipients too; `received` leaves Sent out. IMAP mailboxes such as Gmail, QQ Mail and Aliyun, and Outlook. |
-| Long-term records (server 0.7.0) | 3 Dec | The owner's memory across AI apps: items, due dates, cases with checklists and notes, each with its source, read by every AI connection with `records:read`. Due dates come back as reminders with email checks; an insurance template keeps answers to facts. Four tools (24 in total), `records:read` / `records:write`, prompt `keep_insurance_records`, dashboard card. Free for 3 months from an account's first record, then part of Plus and Pro. |
+| Long-term records (server 0.7.0) | 3 Dec | The owner's memory across AI apps: items, due dates, cases with checklists and notes, each with its source, read by every AI connection with `records:read`. Due dates come back as reminders with email checks; an insurance template keeps answers to facts. Four tools (24 in total), `records:read` / `records:write`, prompt `keep_insurance_records`, dashboard card. Free for 3 months from an account's first record, then part of Plus and Pro. In ChatGPT through the InboxMCP plugin since 4 December (plugin 0.7.0). |
 | Paced sign-ins for NetEase mail | 4 Dec | At most two connections at a time to a 163, 126, yeah.net, 188 or NetEase business mailbox. After a mail server refuses a sign-in, InboxMCP waits a minute before signing in to that mailbox again; a sign-in refused for signing in too often is reported as `login_throttled`, with a retry time, not as a changed password. |
 
 ### In progress or waiting on a platform
@@ -81,6 +81,12 @@ Status checked **4 December 2026**; platform and directory review states were la
 POP3, attachment analysis (your AI can download an attachment of up to 5 MB), arbitrary sender addresses and autonomous sending without owner confirmation.
 
 ## Release notes
+
+### 4 December 2026 (ChatGPT plugin 0.7.0): long-term records in ChatGPT
+
+- **Long-term records in ChatGPT.** Version 0.7.0 of the InboxMCP plugin in the ChatGPT plugin directory adds `list_records`, `save_record`, `delete_record` and `get_record_guide` (24 tools) and a long-term records skill. ChatGPT can now save policies, subscriptions, due dates and claim checklists with their source email, and read the same records as the owner's other AI apps.
+- **Reminders in the email check.** The check-email skill tells the owner about due records whose `notify_owner` is true.
+- **Permissions.** New ChatGPT connections ask for `records:read` and `records:write`. A connection made earlier reconnects once to add them; a records tool called without them tells the AI how.
 
 ### 4 December 2026 (server version 0.7.0)
 
