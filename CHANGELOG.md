@@ -2,7 +2,7 @@
 
 InboxMCP is a hosted service, so updates reach every account when they are deployed; there is nothing to install or upgrade. The MCP server reports version **0.7.0** since 3 December (0.6.1 from 26 November, 0.6.0 from 24 November; the changes between 10 October and then were deployed under 0.4.0). This repository holds documentation only, not the server's source code.
 
-Status checked **3 December 2026**; platform and directory review states were last checked on 24 November. Platform and directory review states keep the date of their last recorded check. Nothing here implies approval or endorsement by a platform.
+Status checked **4 December 2026**; platform and directory review states were last checked on 24 November. Platform and directory review states keep the date of their last recorded check. Nothing here implies approval or endorsement by a platform.
 
 ## Feature status
 
@@ -61,6 +61,7 @@ Status checked **3 December 2026**; platform and directory review states were la
 | Keyword search on QQ Mail | 3 Dec | `search_emails` keywords and sender names, Chinese included, match only the emails that contain them. QQ Mail answers a full-text search with every message, so InboxMCP searches the subject, sender and body there. On every server, a search that finds mail is checked once with a made-up word, and InboxMCP switches to search keys the server honours when that word also finds mail. |
 | Search sent mail | 3 Dec | `search_emails` also searches the Sent folder, so your AI can find what you sent someone: a quote, a reply or a file. `folders` `sent` searches only sent mail, with each result's `recipients`, and keywords match recipients too; `received` leaves Sent out. IMAP mailboxes such as Gmail, QQ Mail and Aliyun, and Outlook. |
 | Long-term records (server 0.7.0) | 3 Dec | The owner's memory across AI apps: items, due dates, cases with checklists and notes, each with its source, read by every AI connection with `records:read`. Due dates come back as reminders with email checks; an insurance template keeps answers to facts. Four tools (24 in total), `records:read` / `records:write`, prompt `keep_insurance_records`, dashboard card. Free for 3 months from an account's first record, then part of Plus and Pro. |
+| Paced sign-ins for NetEase mail | 4 Dec | At most two connections at a time to a 163, 126, yeah.net, 188 or NetEase business mailbox. After a mail server refuses a sign-in, InboxMCP waits a minute before signing in to that mailbox again; a sign-in refused for signing in too often is reported as `login_throttled`, with a retry time, not as a changed password. |
 
 ### In progress or waiting on a platform
 
@@ -80,6 +81,11 @@ Status checked **3 December 2026**; platform and directory review states were la
 POP3, attachment analysis (your AI can download an attachment of up to 5 MB), arbitrary sender addresses and autonomous sending without owner confirmation.
 
 ## Release notes
+
+### 4 December 2026 (server version 0.7.0)
+
+- **NetEase mail when the AI opens many results.** Each search result an AI opens signs in to the mailbox, and NetEase (163, 126, yeah.net, 188 and NetEase business mail) refuses an account that signs in too often. InboxMCP now opens at most two connections to a NetEase mailbox at a time. After any mail server refuses a sign-in, InboxMCP waits a minute before signing in to that mailbox again, and the AI is told to retry after that, one result at a time.
+- **The right reason for a refused sign-in.** A refusal that says the account signs in too often, or that comes while InboxMCP's own collection is signing in with the same password, is reported to the AI as `login_throttled` with the time to wait, so the AI no longer asks the owner to change a password that works. A refused password is still reported as `login_rejected`, and a new password saved in the dashboard is used at once.
 
 ### 3 December 2026 (server version 0.7.0): search sent mail
 
