@@ -3,7 +3,7 @@
   "name": "io.github.zhlei07/inboxmcp",
   "title": "inboxmcp",
   "description": "Your AI reads and watches every inbox, replies once you confirm, and keeps long-term records.",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "websiteUrl": "https://inboxmcp.ai",
   "repository": {
     "url": "https://github.com/zhlei07/inboxmcp",

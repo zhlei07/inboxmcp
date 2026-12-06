@@ -1,8 +1,8 @@
 # What's new and feature status
 
-InboxMCP is a hosted service, so updates reach every account when they are deployed; there is nothing to install or upgrade. The MCP server reports version **0.7.0** since 3 December (0.6.1 from 26 November, 0.6.0 from 24 November; the changes between 10 October and then were deployed under 0.4.0). This repository holds documentation only, not the server's source code.
+InboxMCP is a hosted service, so updates reach every account when they are deployed; there is nothing to install or upgrade. The MCP server reports version **0.8.0** since 6 December (0.7.0 from 3 December, 0.6.1 from 26 November, 0.6.0 from 24 November; the changes between 10 October and then were deployed under 0.4.0). This repository holds documentation only, not the server's source code.
 
-Status checked **4 December 2026**; the ChatGPT plugin's review state was checked on 4 December, other platform and directory review states on 24 November. Platform and directory review states keep the date of their last recorded check. Nothing here implies approval or endorsement by a platform.
+Status checked **6 December 2026**; the ChatGPT plugin's review state was checked on 6 December, other platform and directory review states on 24 November. Platform and directory review states keep the date of their last recorded check. Nothing here implies approval or endorsement by a platform.
 
 ## Feature status
 
@@ -12,7 +12,7 @@ Status checked **4 December 2026**; the ChatGPT plugin's review state was checke
 | --- | --- | --- |
 | Independent mailbox collection over IMAP (TLS, port 993) | Beta launch | Runs without Grok, webhooks or an external state service. Collection is periodic, normally about every 60 seconds. |
 | Built-in processing progress for each AI connection | 4 Oct | `get_email_monitor_state` → `claim_email_batch` → `complete_email_batch`. No Notion page, Drive file or client cursor. |
-| Owner-confirmed outgoing email | 9 Oct (0.4.0) | Needs mailbox sending (on by default for new IMAP mailboxes since 13 Oct), a separate `email:send` grant that starts unticked, and the owner's confirmation of every exact draft. |
+| Owner-confirmed outgoing email | 9 Oct (0.4.0) | Needs mailbox sending (on by default for new IMAP mailboxes since 13 Oct), a separate `email:send` grant (ticked by default on the consent page since 6 Dec, with its confirmation box), and the owner's confirmation of every exact draft. |
 | Per-permission consent | 10 Oct | The owner ticks each requested permission. Details below. |
 | Connect-time sign-in for Cursor, Grok Bot and Claude | 10 Oct | Anonymous `initialize` now receives the OAuth challenge, which is what starts these clients' sign-in. |
 | Grok Bot as a custom MCP server | 10 Oct | Connection verified on 10 October through Cursor's hosted client. Scheduled MCP processing in Grok Bot is not yet verified. |
@@ -21,7 +21,7 @@ Status checked **4 December 2026**; the ChatGPT plugin's review state was checke
 | Deferral reporting that never blocks new mail | 10 Oct | `retry_can_help`, `needs_owner_review` and `expired_deferred_events`, also shown on the dashboard. |
 | Pro plan | 10 Oct | US$10/month, unlimited mailboxes subject to fair use, with an automatic safeguard at 100 active mailboxes. |
 | Discord community | 11 Oct | [discord.gg/FkRtHzccTq](https://discord.gg/FkRtHzccTq), also linked from a dismissible dashboard card. |
-| Sending offered at connect | 13 Oct | The connect-time challenge now requests `email:send`, so clients such as Claude can offer it. It starts unticked, needs its own confirmation, and every draft still needs the owner's approval. |
+| Sending offered at connect | 13 Oct | The connect-time challenge now requests `email:send`, so clients such as Claude can offer it. It has its own confirmation box (both start ticked since 6 Dec), and every draft still needs the owner's approval. |
 | Directory health checks answered again | 13 Oct | Recognised directory health checks get a data-free `initialize`. Glama reports InboxMCP as healthy with 14 tools (tested 13 October 00:13 UTC). Every other client keeps the connect-time OAuth challenge. |
 | MCP prompts | 13 Oct | `set_up_email_monitoring` and `check_new_email`, for clients that list connector prompts. |
 | Outlook and Microsoft 365 with Microsoft sign-in | 17 Oct | **Connect Outlook / Microsoft 365** in the dashboard; no app password. Work tenants may need their administrator's approval. New mail is collected about every minute. |
@@ -29,7 +29,7 @@ Status checked **4 December 2026**; the ChatGPT plugin's review state was checke
 | Collection and sending on by default | 13 Oct | A newly added IMAP mailbox starts collecting and, after a verified SMTP sign-in with the same login, can send. Either can be unticked before saving. Existing mailboxes keep their settings and get one-click buttons. |
 | History search and attachment download | 23 Oct | `search_emails`, `read_search_result` and `fetch_attachment` (up to 5 MB). Every folder except Drafts is searched at the provider (Sent since 3 December). 17 MCP tools in total. |
 | Grok Bot sign-in fix | 28 Oct | Clicking Allow in Grok Bot completes the connection. |
-| ChatGPT plugin directory | 29 Oct | Public plugin; version 0.7.0 (24 tools; five skills: check email, search email history, draft a reply, long-term records, setup) published 4 December, with long-term records and each email confirmed on a card in the conversation. [ChatGPT guide](https://inboxmcp.ai/support?utm_source=github&utm_medium=docs&utm_campaign=agent_setup#chatgpt-email-assistant). |
+| ChatGPT plugin directory | 29 Oct | Public plugin; version 0.7.1 (24 tools; five skills: check email, search email history, draft a reply, long-term records, setup) published 6 December, with sent mail search, long-term records and each email confirmed on a card in the conversation. Version 0.8.0 adds `mark_emails` and waits for OpenAI's review. [ChatGPT guide](https://inboxmcp.ai/support?utm_source=github&utm_medium=docs&utm_campaign=agent_setup#chatgpt-email-assistant). |
 | Problems reported once, only when they persist | 29 Oct | A collection error reaches the AI after about 10 minutes of failed polls (a refused login after 3), flagged `notify_owner` once and again after 24 hours if unresolved. |
 | Sliding connection lifetime | 29 Oct | Each token refresh restarts the 30-day window; an idle connection still expires. |
 | Updated Claude directory listing | 30 Oct | All 17 tools and optional owner-confirmed sending; refreshed on 24 November with a new description and 19 tools. |
@@ -61,6 +61,9 @@ Status checked **4 December 2026**; the ChatGPT plugin's review state was checke
 | Keyword search on QQ Mail | 3 Dec | `search_emails` keywords and sender names, Chinese included, match only the emails that contain them. QQ Mail answers a full-text search with every message, so InboxMCP searches the subject, sender and body there. On every server, a search that finds mail is checked once with a made-up word, and InboxMCP switches to search keys the server honours when that word also finds mail. |
 | Search sent mail | 3 Dec | `search_emails` also searches the Sent folder, so your AI can find what you sent someone: a quote, a reply or a file. `folders` `sent` searches only sent mail, with each result's `recipients`, and keywords match recipients too; `received` leaves Sent out. IMAP mailboxes such as Gmail, QQ Mail and Aliyun, and Outlook. |
 | Long-term records (server 0.7.0) | 3 Dec | The owner's memory across AI apps: items, due dates, cases with checklists and notes, each with its source, read by every AI connection with `records:read`. Due dates come back as reminders with email checks; an insurance template keeps answers to facts. Four tools (24 in total), `records:read` / `records:write`, prompt `keep_insurance_records`, dashboard card. Free for 3 months from an account's first record, then part of Plus and Pro. In ChatGPT through the InboxMCP plugin since 4 December (plugin 0.7.0). |
+| Organize email (server 0.8.0) | 6 Dec | `mark_emails` marks up to 50 emails read or unread and stars or unstars them in the owner's mailbox, with the new `email:organize` permission (25 tools). Only the `\Seen` and `\Flagged` marks change; nothing is moved, deleted or sent. IMAP mailboxes; mailboxes connected through Microsoft or Google sign-in report `unsupported`. |
+| Sending and organizing start ticked | 6 Dec | `email:send` with its confirmation box and `email:organize` start ticked on the consent page like the other permissions; every email still needs the owner's confirmation. |
+| Refund policy | 6 Dec | Monthly payments (and 1- or 6-month prepaid periods) refunded in full on request within 7 days, annual payments (and 12-month prepaid periods) within 14 days. |
 | Paced sign-ins for NetEase mail | 4 Dec | At most two connections at a time to a 163, 126, yeah.net, 188 or NetEase business mailbox. After a mail server refuses a sign-in, InboxMCP waits a minute before signing in to that mailbox again; a sign-in refused for signing in too often is reported as `login_throttled`, with a retry time, not as a changed password. |
 
 ### In progress or waiting on a platform
@@ -81,6 +84,14 @@ Status checked **4 December 2026**; the ChatGPT plugin's review state was checke
 POP3, attachment analysis (your AI can download an attachment of up to 5 MB), arbitrary sender addresses and autonomous sending without owner confirmation.
 
 ## Release notes
+
+### 6 December 2026 (server version 0.8.0): organize email
+
+- **Mark read, unread and starred.** New tool `mark_emails` (25 tools in total): your AI marks up to 50 emails read or unread (`read`) and stars or unstars them (`starred`) in your own mailbox, named by `message_id` from a check or `message_ref` from a search. Each email comes back `updated` with its read and star state as the mail server now reports it, `not_found` when it was moved or deleted, or `unsupported` for mailboxes connected through Microsoft or Google sign-in. Only those two marks change; nothing is moved, deleted or sent, and reading with any other tool still never marks mail read.
+- **New permission `email:organize`.** It starts ticked on the consent page and can be unticked. A connection made before 6 December reconnects once to add it; `mark_emails` without it tells the AI how.
+- **Sending starts ticked.** `email:send` and its confirmation box now start ticked too. Every email is still sent only after the owner confirms that exact email, in InboxMCP, on a card in ChatGPT or in the AI app's own dialog.
+- **Refund policy.** A monthly payment is refunded in full if you ask within 7 days of paying, an annual payment within 14 days; for WeChat Pay prepaid periods, 1 or 6 months within 7 days and 12 months within 14 days. Write to support@inboxmcp.ai.
+- **Folders without UIDVALIDITY.** Sina Mail opens its 其它邮件 folder without the UIDVALIDITY that keeps message numbers stable. InboxMCP now asks the server for it with STATUS, so that folder is collected; a folder with no UIDVALIDITY anywhere fails alone with that reason, and search skips it.
 
 ### 4 December 2026 (ChatGPT plugin 0.7.0): long-term records in ChatGPT
 

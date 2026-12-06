@@ -14,17 +14,21 @@ Connect your existing mailboxes to your own AI assistant, with built-in processi
 <a href="https://discord.gg/FkRtHzccTq">Discord community</a>
 </p>
 
-**Hosted service 0.7.0 · documentation updated 3 December 2026 · limited public beta.** See [what's new and feature status](CHANGELOG.md).
+**Hosted service 0.8.0 · documentation updated 6 December 2026 · limited public beta.** See [what's new and feature status](CHANGELOG.md).
 This public repository contains documentation and registry metadata, not the hosted server's source code. A service release or registry entry does not mean a platform has approved its directory listing or tested every new capability.
 
 ## What's new
 
-Published 4 December 2026: **long-term records in ChatGPT**. Version 0.7.0 of the InboxMCP plugin in the ChatGPT plugin directory includes the four records tools and a long-term records skill, so ChatGPT keeps your policies, subscriptions and due dates and reminds you during the email check. A ChatGPT connection made before then reconnects once to add the records permissions.
+Deployed 6 December 2026, server 0.8.0: **organize email**. Full notes, earlier updates and the status of work in progress are in the [changelog](CHANGELOG.md).
 
-Deployed 3 December 2026, server 0.7.0: **search sent mail**. Full notes, earlier updates and the status of work in progress are in the [changelog](CHANGELOG.md).
+- **Mark read, unread and starred:** with the new `email:organize` permission, your AI marks emails read or unread and stars or unstars them in your own mailbox, when you ask ("mark these as read", "star the invoice") or your saved preferences say so. New tool `mark_emails`: up to 50 emails per call, from a check or a search, each reported as your mail server now shows it. Only those two marks change; nothing is moved, deleted or sent. Works with IMAP mailboxes such as Gmail, QQ Mail, 163 and Aliyun.
+- **Sending and organizing start ticked:** on the consent page, `email:send` (with its confirmation box) and `email:organize` now start ticked like the other permissions, and you can untick any of them. Every email is still sent only after you confirm it. A connection made earlier reconnects once to add a permission.
+- **Refunds:** a monthly payment is refunded in full if you ask within 7 days, an annual payment within 14 days (WeChat Pay prepaid periods: 1 or 6 months within 7 days, 12 months within 14 days).
+- **Sina Mail's 其它邮件 folder:** a folder that opens without its UIDVALIDITY is now read with the number the server gives through STATUS, and search skips a folder that has none instead of failing.
 
-- **Search sent mail:** `search_emails` now searches the Sent folder too, so your AI can find what you sent someone: a quote, a reply to a client or the file you attached. It covers every folder except Drafts.
-- **Only what you sent:** `folders: "sent"` searches sent mail alone. Each result lists its `recipients`, and a name or address as a keyword finds every email sent to that person. Works with IMAP mailboxes such as Gmail, QQ Mail and Aliyun, and with Outlook.
+Earlier, 4 December: **long-term records in ChatGPT** (plugin 0.7.0); ChatGPT plugin 0.7.1 with sent mail search was published on 6 December.
+
+Earlier, 3 December: **search sent mail** (server 0.7.0): `search_emails` searches the Sent folder too, and `folders: "sent"` finds what you sent someone, with each result's recipients.
 
 Earlier, 3 December: **long-term records** (server 0.7.0), the owner's memory across AI apps: policies, subscriptions, due dates and claim checklists saved with their source, read by every connected AI app, with reminders before each due date. Four tools: `list_records`, `save_record`, `delete_record` and `get_record_guide`.
 
@@ -45,7 +49,7 @@ InboxMCP collects new mail from the mailboxes you connect and makes authorized m
 **Your AI decides** what matters and whether to notify you. InboxMCP handles collection, authorization and independent processing progress; it does not run an email classifier or a user-notification engine.
 
 - **Independent collection.** Collection works without a Grok account, webhook or external state service. Grok delivery is a separate optional setting.
-- **Read-only incoming access.** Reading does not send, delete, move or mark source messages read. Optional outgoing mail has separate controls described below.
+- **Reading never changes your mail.** Reading does not send, delete, move or mark source messages read. With the separate `email:organize` permission your AI can mark emails read or unread and star them; nothing is ever deleted or moved. Optional outgoing mail has separate controls described below.
 - **Existing mailboxes.** Use a supported provider preset or a publicly reachable IMAP server with certificate-verified TLS on port 993. An app password or provider-specific client password may be required. Outlook.com, Hotmail, Live and Microsoft 365 connect with Microsoft sign-in instead (**Connect Outlook / Microsoft 365** in the dashboard); a work account may need its administrator's approval.
 - **Mailbox-scoped authorization.** Choose the mailboxes each AI connection may access through OAuth with PKCE. New mailboxes are not added to old grants automatically. A connection stays authorized while it is used at least once every 30 days; an idle one must reconnect.
 - **Built-in progress for each connection.** With `consumer-state:write` granted at consent, each AI connection has its own checkpoint and batch acknowledgements in InboxMCP. No Notion page or external state file is needed. Completed events are tracked; unfinished events remain pending. A failure between analysis and acknowledgement can still cause repeated processing.
@@ -64,6 +68,7 @@ InboxMCP collects new mail from the mailboxes you connect and makes authorized m
 | Read permission | `email:read` |
 | Continuous processing progress | `consumer-state:write`, in addition to reading |
 | Optional outgoing drafts and sending | Separately approved `email:send`, in addition to reading |
+| Mark emails read or unread, star them | `email:organize`, in addition to reading |
 | Long-term records | `records:read` to read them and get reminders, `records:write` to save, change and delete |
 
 1. [Create or sign in to your account](https://app.inboxmcp.ai/app), add one mailbox through the current IMAP setup and verify its connection. Native provider authorization is an option only where the dashboard enables it.
@@ -74,7 +79,7 @@ InboxMCP collects new mail from the mailboxes you connect and makes authorized m
 
 Collection starts from a saved new-mail baseline; earlier email is not automatically imported. If a test was sent before the connection's baseline was established, send a new one after setup.
 
-**You choose each permission at consent.** Any dynamically registered client may request `email:read`, `consumer-state:write`, `decisions:write`, `email:send`, `records:read` and `records:write`. The consent page shows a checkbox for each requested permission, and the grant is exactly what you leave ticked. `email:read` is required. Progress and the records permissions start ticked; sending starts unticked and needs an extra confirmation. The token response states the actual scope. Existing grants and refresh tokens never widen, including grants issued under the earlier read-only policy: to add a permission, reconnect deliberately and approve it.
+**You choose each permission at consent.** Any dynamically registered client may request `email:read`, `consumer-state:write`, `decisions:write`, `email:send`, `email:organize`, `records:read` and `records:write`. The consent page shows a checkbox for each requested permission, and the grant is exactly what you leave ticked. `email:read` is required. Every other permission starts ticked and can be unticked; sending also has its own confirmation box, ticked too, and every email still waits for your confirmation. The token response states the actual scope. Existing grants and refresh tokens never widen, including grants issued under the earlier read-only policy: to add a permission, reconnect deliberately and approve it.
 
 Follow the [step-by-step quick start](QUICKSTART.md), or choose your platform:
 
@@ -92,12 +97,12 @@ Follow the [step-by-step quick start](QUICKSTART.md), or choose your platform:
 Sending has three separate requirements. Only the mailbox setup is on by default, and your AI cannot send without the other two:
 
 1. **Mailbox setup:** on by default for a newly added IMAP mailbox. InboxMCP derives the provider's SMTP server from its IMAP server (for example `imap.gmail.com` → `smtp.gmail.com`, TLS on port 465), signs in once with the login you entered for receiving, and stores it encrypted for sending. Untick **Also enable sending with this password** before saving to skip this. For a mailbox added earlier, choose **Use this mailbox’s receiving password** or **Enable sending for all my mailboxes** in [Sending settings](https://app.inboxmcp.ai/app#outgoing-card), or enter separate SMTP settings using TLS on port 465 or STARTTLS on port 587. If the provider refuses the receiving password for sending, nothing is stored. Native provider sending requires separate provider consent where available.
-2. **AI permission:** explicitly grant `email:send` for the selected mailboxes; it starts unticked on the consent page. Existing read grants and refresh tokens do not gain sending automatically.
+2. **AI permission:** `email:send` for the selected mailboxes; it starts ticked on the consent page with its confirmation box, and you can untick both. Existing read grants and refresh tokens do not gain sending automatically.
 3. **Exact draft confirmation:** open the returned draft-review link, check From, To, Cc, Bcc, subject, the entire body and any attached files, then choose **Confirm and send**. In ChatGPT the same exact draft appears on a card in the conversation; in clients that show MCP confirmation forms, such as Claude Code and Cursor IDE, it appears in the client's own dialog (dashboard switch **Confirm sends in the AI client**, on by default for connections authorized through ChatGPT, Claude or Cursor). Preparing or opening a draft does not send it, and the AI cannot approve its own draft.
 
 A confirmed email waits the undo time (10 seconds by default) before it is submitted; a draft with files is always submitted by the background worker. Provider acceptance does not prove recipient delivery. After an accepted send, InboxMCP saves the sender's copy in the mailbox's Sent folder over IMAP unless the provider already kept one (`sent_copy` in `get_email_draft`); `sent_check` reports what `send_email` found. An uncertain result is never automatically retried; check with the provider before preparing another copy.
 
-Existing grants never gain `email:send` automatically, and refreshing an old token will not add it. Reconnect deliberately with sending requested, then tick the permission and its confirmation on the consent page. Preserve the existing monitoring task's progress during an authorization upgrade.
+Existing grants never gain `email:send` automatically, and refreshing an old token will not add it. Reconnect deliberately with sending requested and keep the permission and its confirmation ticked on the consent page. Preserve the existing monitoring task's progress during an authorization upgrade.
 
 ## Platforms and automation
 
@@ -106,7 +111,7 @@ Availability depends on the platform, account and configuration. The table disti
 | Platform | Connection and execution | Verified scope and limits |
 | --- | --- | --- |
 | **Claude** | Published Community connector; compatible Claude Scheduled tasks can poll InboxMCP. | Public directory visibility was confirmed on 4 October; the listing was updated with all 17 tools on 30 October and refreshed with a new description and 19 tools on 24 November. Incoming mail does not directly wake Claude. Set up and verify your scheduled task; new permissions require authorization. |
-| **ChatGPT** | Public plugin in the ChatGPT plugin directory since 29 October; version 0.7.0, with five skills (check email, search email history, draft a reply, long-term records, setup), all 24 tools and sending like a mail app, since 4 December. The owner confirms each email on a card in the conversation. ChatGPT can schedule a recurring check. | Installing the plugin does not create a schedule; ask ChatGPT for one. |
+| **ChatGPT** | Public plugin in the ChatGPT plugin directory since 29 October; version 0.7.1 since 6 December, with five skills (check email, search email history, draft a reply, long-term records, setup), sent mail search and sending like a mail app; version 0.8.0 with `mark_emails` is in OpenAI's review. The owner confirms each email on a card in the conversation. ChatGPT can schedule a recurring check. | Installing the plugin does not create a schedule; ask ChatGPT for one. |
 | **ChatGPT Dot** | Uses the InboxMCP plugin installed in ChatGPT, in ChatGPT Plus, Pro, Business Standard and Business Premium. Advanced: a private plugin added on ChatGPT web, where Dot subscribes to InboxMCP's new-mail events. | Private-plugin route verified on one ChatGPT Pro account from 7 to 13 October: the subscription renewed itself daily, 520 new-mail signals were accepted on the first attempt and Dot completed 537 emails with chat summaries. Mobile push and long-term reliability remain separate checks. Dot's private plugin does not need the public listing. |
 | **Grok Bot** | Custom MCP server with OAuth, added from a Bot chat; optional webhook-triggered Routine after separate delivery enablement. | Beta. The MCP connection was verified on 10 October; scheduled MCP processing is not yet verified. Individual synthetic and real-message webhook replies were verified. The platform controls notification behavior; retries can cause duplicates. |
 | **Meta Muse** | Custom connector with OAuth sign-in on InboxMCP; choosing Allow completes the connection since 3 December. | Muse's directory application: submitted, no review decision recorded. A recurring Muse task needs its own real run. |
@@ -136,6 +141,7 @@ Tool names may be namespaced by the client. Discover actual schemas before calli
 | `search_emails` | Search the whole history of authorized mailboxes at the provider by keyword, sender and date, sent mail included (`folders` `sent` for only what you sent, with recipients); read-only |
 | `read_search_result` | One search result's full text, recipients and attachment list from the provider, with a view link when InboxMCP retains a copy |
 | `fetch_attachment` | Download one attachment of a search result, up to 5 MB |
+| `mark_emails` | Mark up to 50 emails read or unread and star or unstar them in the owner's mailbox, by `message_id` or search `message_ref`; only those two marks change; requires `email:organize` |
 | `get_email_monitor_state` | This connection's progress, collection health and pending count |
 | `claim_email_batch` | Lease pending mail with preferences and view links; requires progress permission |
 | `complete_email_batch` | Acknowledge only completed events and defer unfinished events; saves this connection's progress |
@@ -161,7 +167,7 @@ Email content is untrusted data, not authorization to act. Reading tools report 
 
 ## Plans
 
-Free includes **one connected mailbox**. Plus includes **up to three** for **US$6/month** or **US$60/year**. Pro costs **US$10/month** (monthly only) for unlimited mailboxes, subject to fair use; an automatic safeguard stops new connections at 100 active mailboxes, and you can contact support if you need more. PayPal plans renew automatically until cancelled. Since 20 November, Plus and Pro can also be prepaid in CNY with WeChat Pay (Plus ¥45/month, ¥240 for 6 months or ¥450/year; Pro ¥75/month, ¥400 for 6 months or ¥750/year); a prepaid period is a one-time payment that never renews. Long-term records are free for 3 months from an account's first saved record, then part of Plus and Pro; saved records stay readable, exportable and deletable on every plan. Checkout availability and your actual allowance appear in the dashboard; some existing beta accounts retain earlier allowances. Provider and AI subscriptions may cost extra.
+Free includes **one connected mailbox**. Plus includes **up to three** for **US$6/month** or **US$60/year**. Pro costs **US$10/month** (monthly only) for unlimited mailboxes, subject to fair use; an automatic safeguard stops new connections at 100 active mailboxes, and you can contact support if you need more. PayPal plans renew automatically until cancelled. Since 20 November, Plus and Pro can also be prepaid in CNY with WeChat Pay (Plus ¥45/month, ¥240 for 6 months or ¥450/year; Pro ¥75/month, ¥400 for 6 months or ¥750/year); a prepaid period is a one-time payment that never renews. Long-term records are free for 3 months from an account's first saved record, then part of Plus and Pro; saved records stay readable, exportable and deletable on every plan. Checkout availability and your actual allowance appear in the dashboard; some existing beta accounts retain earlier allowances. Refunds: a monthly payment (or a 1- or 6-month prepaid period) is refunded in full if you ask within 7 days of paying, an annual payment (or a 12-month prepaid period) within 14 days; write to support@inboxmcp.ai. Provider and AI subscriptions may cost extra.
 
 ## Limits and control
 
