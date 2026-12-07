@@ -14,17 +14,17 @@ Connect your existing mailboxes to your own AI assistant, with built-in processi
 <a href="https://discord.gg/FkRtHzccTq">Discord community</a>
 </p>
 
-**Hosted service 0.8.0 · documentation updated 6 December 2026 · limited public beta.** See [what's new and feature status](CHANGELOG.md).
+**Hosted service 0.8.0 · documentation updated 7 December 2026 · limited public beta.** See [what's new and feature status](CHANGELOG.md).
 This public repository contains documentation and registry metadata, not the hosted server's source code. A service release or registry entry does not mean a platform has approved its directory listing or tested every new capability.
 
 ## What's new
 
-Deployed 6 December 2026, server 0.8.0: **organize email**. Full notes, earlier updates and the status of work in progress are in the [changelog](CHANGELOG.md).
+Deployed 7 December 2026: **sender name** and **limits against spam**. Full notes, earlier updates and the status of work in progress are in the [changelog](CHANGELOG.md).
 
-- **Mark read, unread and starred:** with the new `email:organize` permission, your AI marks emails read or unread and stars or unstars them in your own mailbox, when you ask ("mark these as read", "star the invoice") or your saved preferences say so. New tool `mark_emails`: up to 50 emails per call, from a check or a search, each reported as your mail server now shows it. Only those two marks change; nothing is moved, deleted or sent. Works with Gmail, Google Workspace, QQ Mail, Aliyun and other IMAP mailboxes.
-- **Sending and organizing start ticked:** on the consent page, `email:send` (with its confirmation box) and `email:organize` now start ticked like the other permissions, and you can untick any of them. Every email is still sent only after you confirm it. A connection made earlier reconnects once to add a permission.
-- **Refunds:** a monthly payment is refunded in full if you ask within 7 days, an annual payment within 14 days (WeChat Pay prepaid periods: 1 or 6 months within 7 days, 12 months within 14 days).
-- **Sina Mail's 其它邮件 folder:** a folder that opens without its UIDVALIDITY is now read with the number the server gives through STATUS, and search skips a folder that has none instead of failing.
+- **Sender name:** give each mailbox a name under Send email → Mailbox sending settings in the dashboard, and recipients see "Your Name <your address>" instead of the address alone. The confirmation dialog in your AI app, the ChatGPT confirmation card, the review page and the copy in your Sent folder all show it. For IMAP mailboxes such as QQ Mail, 163, Aliyun and Tencent Exmail; Gmail and Microsoft mailboxes use the account's own name.
+- **Limits against spam:** each account sends to at most 100 recipients in any 24 hours (To, Cc and Bcc all count), 30 during its first 7 days, and an AI prepares at most 100 drafts in 24 hours. At a limit, your AI is told which one and when the email can be sent. A mailbox with 5 bounced emails within 24 hours pauses sending until the owner checks the recipients and chooses **Resume sending** in the dashboard; receiving is not affected. `get_sending_status` reports `sending_limit` and `sending_paused`.
+
+Earlier, 6 December: **organize email** (server 0.8.0): with the new `email:organize` permission, `mark_emails` marks emails read or unread and stars or unstars them; sending and organizing start ticked on the consent page; refunds within 7 days (monthly) or 14 days (annual).
 
 Earlier, 4 December: **long-term records in ChatGPT** (plugin 0.7.0); ChatGPT plugin 0.7.1 with sent mail search was published on 6 December.
 
@@ -148,7 +148,7 @@ Tool names may be namespaced by the client. Discover actual schemas before calli
 | `list_consumer_receipts` | This connection's own completed events, newest first, without email bodies; requires `email:read` |
 | `report_email_decision` | Legacy optional receipt: records notify/digest/silent and stops remaining legacy/Grok delivery for that event; requires `decisions:write` |
 | `get_sending_status` | Read authorized mailboxes' outgoing setup without credentials |
-| `prepare_email_draft` | Create a draft for owner review: plain text or Markdown, optional attachments from earlier emails or small files, the mailbox's signature and reply threading; requires `email:send`, does not send |
+| `prepare_email_draft` | Create a draft for owner review: plain text or Markdown, optional attachments from earlier emails or small files, the mailbox's sender name and signature and reply threading; requires `email:send`, does not send |
 | `get_email_draft` | Read this connection's draft and status, including the undo time, the Sent copy, attachments and bounce reports; requires `email:send` |
 | `cancel_email_send` | Stop a confirmed email during its undo window; it returns to awaiting confirmation; requires `email:send` |
 | `save_draft_to_mailbox` | Place an unconfirmed draft in the mailbox's own Drafts folder for the owner to send from their mail app; InboxMCP never sends it afterwards; requires `email:send` |
@@ -172,6 +172,7 @@ Free includes **one connected mailbox**. Plus includes **up to three** for **US$
 ## Limits and control
 
 - New mail is collected periodically, normally about every 60 seconds; collection is not instant and the AI platform determines subsequent analysis and notification timing.
+- Sending limits against spam: each account sends to at most 100 recipients in any 24 hours (To, Cc and Bcc all count), 30 during its first 7 days, and an AI prepares at most 100 drafts in 24 hours. A mailbox with 5 bounced emails within 24 hours pauses sending until the owner resumes it in the dashboard. The limits cannot be raised; the mailbox provider's own sending limits also apply.
 - Outgoing attachments: up to 10 files, 10 MB each and 15 MB in all (about 2 MB in all for mailboxes connected with Microsoft or Google sign-in). Attached files are stored encrypted only until the email is sent or the draft is finished.
 - No POP3, and InboxMCP does not analyse attachments; your AI can download one with `fetch_attachment` (up to 5 MB). Large messages are read selectively: text parts only, with a list of attachment names, marked `truncated` when a size limit cuts them. Unreadable messages may contain only partial metadata; their status is exposed.
 - Turning off Grok delivery leaves collection on. Pausing collection does not disable outgoing sending or revoke an AI grant. Revoke access and disable sending separately when needed.
