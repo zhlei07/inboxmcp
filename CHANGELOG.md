@@ -2,7 +2,7 @@
 
 InboxMCP is a hosted service, so updates reach every account when they are deployed; there is nothing to install or upgrade. The MCP server reports version **0.8.0** since 6 December (0.7.0 from 3 December, 0.6.1 from 26 November, 0.6.0 from 24 November; the changes between 10 October and then were deployed under 0.4.0). This repository holds documentation only, not the server's source code.
 
-Status checked **7 December 2026**; the ChatGPT plugin's review state was checked on 6 December, other platform and directory review states on 24 November. Platform and directory review states keep the date of their last recorded check. Nothing here implies approval or endorsement by a platform.
+Status checked **7 December 2026**; the ChatGPT plugin's review state was checked on 7 December, other platform and directory review states on 24 November. Platform and directory review states keep the date of their last recorded check. Nothing here implies approval or endorsement by a platform.
 
 ## Feature status
 
@@ -29,7 +29,7 @@ Status checked **7 December 2026**; the ChatGPT plugin's review state was checke
 | Collection and sending on by default | 13 Oct | A newly added IMAP mailbox starts collecting and, after a verified SMTP sign-in with the same login, can send. Either can be unticked before saving. Existing mailboxes keep their settings and get one-click buttons. |
 | History search and attachment download | 23 Oct | `search_emails`, `read_search_result` and `fetch_attachment` (up to 5 MB). Every folder except Drafts is searched at the provider (Sent since 3 December). 17 MCP tools in total. |
 | Grok Bot sign-in fix | 28 Oct | Clicking Allow in Grok Bot completes the connection. |
-| ChatGPT plugin directory | 29 Oct | Public plugin; version 0.7.1 (24 tools; five skills: check email, search email history, draft a reply, long-term records, setup) published 6 December, with sent mail search, long-term records and each email confirmed on a card in the conversation. Version 0.8.0 adds `mark_emails` and waits for OpenAI's review. [ChatGPT guide](https://inboxmcp.ai/support?utm_source=github&utm_medium=docs&utm_campaign=agent_setup#chatgpt-email-assistant). |
+| ChatGPT plugin directory | 29 Oct | Public plugin; version 0.8.0 (25 tools; five skills: check email, search email history, draft a reply, long-term records, setup) published 7 December, with marking emails read, unread and starred, sent mail search, long-term records and each email confirmed on a card in the conversation. [ChatGPT guide](https://inboxmcp.ai/support?utm_source=github&utm_medium=docs&utm_campaign=agent_setup#chatgpt-email-assistant). |
 | Problems reported once, only when they persist | 29 Oct | A collection error reaches the AI after about 10 minutes of failed polls (a refused login after 3), flagged `notify_owner` once and again after 24 hours if unresolved. |
 | Sliding connection lifetime | 29 Oct | Each token refresh restarts the 30-day window; an idle connection still expires. |
 | Updated Claude directory listing | 30 Oct | All 17 tools and optional owner-confirmed sending; refreshed on 24 November with a new description and 19 tools. |
@@ -86,6 +86,11 @@ Status checked **7 December 2026**; the ChatGPT plugin's review state was checke
 POP3, attachment analysis (your AI can download an attachment of up to 5 MB), arbitrary sender addresses and autonomous sending without owner confirmation.
 
 ## Release notes
+
+### 7 December 2026 (ChatGPT plugin 0.8.0): organize email in ChatGPT
+
+- **Organize email in ChatGPT.** Version 0.8.0 of the InboxMCP plugin in the ChatGPT plugin directory brings `mark_emails` to ChatGPT (25 tools): ChatGPT marks emails read or unread and stars or unstars them in your mailbox, for example to star an invoice or mark handled mail read. Reading and searching still never mark mail read, and source mail is never deleted or moved.
+- **Permission.** New ChatGPT connections include `email:organize`, ticked on the consent page like the other permissions. A ChatGPT connection made before it reconnects once to add it; `mark_emails` without it tells ChatGPT how.
 
 ### 7 December 2026 (server version 0.8.0): sender name and limits against spam
 
