@@ -87,9 +87,10 @@ POP3, attachment analysis (your AI can download an attachment of up to 5 MB), ar
 
 ## Release notes
 
-### 8 December 2026: 300 drafts a day on Pro
+### 8 December 2026: 300 drafts a day on Pro, stars in Sina Mail
 
 - **Drafts on Pro.** On a Pro account an AI can prepare up to 300 drafts in any 24 hours, 100 on other plans, for example drafts it places in the mailbox's Drafts folder for the owner to send from their own mail app. `get_sending_status` reports `draft_limit` (`limit`, `used`, `remaining`). The sending limit is the same on every plan: 100 recipients per account in any 24 hours, 30 during its first 7 days.
+- **Stars in Sina Mail.** Sina Mail's web page and app show only stars set in Sina Mail. When an AI stars or unstars an email in a Sina mailbox, `mark_emails` sets the star for other mail apps and its result says it does not show in Sina Mail; read and unread show there as usual.
 
 ### 7 December 2026 (ChatGPT plugin 0.8.0): organize email in ChatGPT
 
