@@ -64,7 +64,7 @@ Status checked **7 December 2026**; the ChatGPT plugin's review state was checke
 | Organize email (server 0.8.0) | 6 Dec | `mark_emails` marks up to 50 emails read or unread and stars or unstars them in the owner's mailbox, with the new `email:organize` permission (25 tools). Only the `\Seen` and `\Flagged` marks change; nothing is moved, deleted or sent. IMAP mailboxes; mailboxes connected through Microsoft or Google sign-in report `unsupported`. |
 | Sending and organizing start ticked | 6 Dec | `email:send` with its confirmation box and `email:organize` start ticked on the consent page like the other permissions; every email still needs the owner's confirmation. |
 | Sender name | 7 Dec | Each IMAP mailbox can send as "Name <address>", set under Send email → Mailbox sending settings; shown in the confirmation dialog, the ChatGPT card, the review page and the Sent copy. Gmail and Microsoft mailboxes use the account's own name. |
-| Limits against spam | 7 Dec | 100 recipients per account in any 24 hours (To, Cc and Bcc), 30 during the first 7 days; 100 drafts in 24 hours. 5 bounced emails within 24 hours pause a mailbox's sending until the owner resumes it. |
+| Limits against spam | 7 Dec | 100 recipients per account in any 24 hours (To, Cc and Bcc), 30 during the first 7 days; 100 drafts in 24 hours, 300 on Pro since 8 December. 5 bounced emails within 24 hours pause a mailbox's sending until the owner resumes it. |
 | Refund policy | 6 Dec | Monthly payments (and 1- or 6-month prepaid periods) refunded in full on request within 7 days, annual payments (and 12-month prepaid periods) within 14 days. |
 | Paced sign-ins for NetEase mail | 4 Dec | At most two connections at a time to a 163, 126, yeah.net, 188 or NetEase business mailbox. After a mail server refuses a sign-in, InboxMCP waits a minute before signing in to that mailbox again; a sign-in refused for signing in too often is reported as `login_throttled`, with a retry time, not as a changed password. |
 
@@ -86,6 +86,10 @@ Status checked **7 December 2026**; the ChatGPT plugin's review state was checke
 POP3, attachment analysis (your AI can download an attachment of up to 5 MB), arbitrary sender addresses and autonomous sending without owner confirmation.
 
 ## Release notes
+
+### 8 December 2026: 300 drafts a day on Pro
+
+- **Drafts on Pro.** On a Pro account an AI can prepare up to 300 drafts in any 24 hours, 100 on other plans, for example drafts it places in the mailbox's Drafts folder for the owner to send from their own mail app. `get_sending_status` reports `draft_limit` (`limit`, `used`, `remaining`). The sending limit is the same on every plan: 100 recipients per account in any 24 hours, 30 during its first 7 days.
 
 ### 7 December 2026 (ChatGPT plugin 0.8.0): organize email in ChatGPT
 
