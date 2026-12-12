@@ -2,7 +2,7 @@
 
 InboxMCP is a hosted service, so updates reach every account when they are deployed; there is nothing to install or upgrade. The MCP server reports version **0.8.0** since 6 December (0.7.0 from 3 December, 0.6.1 from 26 November, 0.6.0 from 24 November; the changes between 10 October and then were deployed under 0.4.0). This repository holds documentation only, not the server's source code.
 
-Status checked **7 December 2026**; the ChatGPT plugin's review state was checked on 7 December, other platform and directory review states on 24 November. Platform and directory review states keep the date of their last recorded check. Nothing here implies approval or endorsement by a platform.
+Status checked **12 December 2026**; the ChatGPT plugin's review state was checked on 7 December, other platform and directory review states on 24 November. Platform and directory review states keep the date of their last recorded check. Nothing here implies approval or endorsement by a platform.
 
 ## Feature status
 
@@ -67,6 +67,7 @@ Status checked **7 December 2026**; the ChatGPT plugin's review state was checke
 | Limits against spam | 7 Dec | 100 recipients per account in any 24 hours (To, Cc and Bcc), 30 during the first 7 days; 100 drafts in 24 hours, 300 on Pro since 8 December. 5 bounced emails within 24 hours pause a mailbox's sending until the owner resumes it. |
 | Refund policy | 6 Dec | Monthly payments (and 1- or 6-month prepaid periods) refunded in full on request within 7 days, annual payments (and 12-month prepaid periods) within 14 days. |
 | Paced sign-ins for NetEase mail | 4 Dec | At most two connections at a time to a 163, 126, yeah.net, 188 or NetEase business mailbox. After a mail server refuses a sign-in, InboxMCP waits a minute before signing in to that mailbox again; a sign-in refused for signing in too often is reported as `login_throttled`, with a retry time, not as a changed password. |
+| Passwords with accents and symbols | 12 Dec | An IMAP mailbox whose password contains characters such as ä, ö, ü, ß, § or € connects, and InboxMCP signs in with it to collect, search and send mail. |
 
 ### In progress or waiting on a platform
 
@@ -86,6 +87,10 @@ Status checked **7 December 2026**; the ChatGPT plugin's review state was checke
 POP3, attachment analysis (your AI can download an attachment of up to 5 MB), arbitrary sender addresses and autonomous sending without owner confirmation.
 
 ## Release notes
+
+### 12 December 2026: passwords with accents and symbols
+
+- **Passwords with accents and symbols.** An IMAP mailbox whose password contains characters such as ä, ö, ü, ß, § or € now connects, and InboxMCP signs in with it to collect mail, search it and send email. Before, adding such a mailbox stopped with "IMAP connection failed". InboxMCP sends these passwords as UTF-8 (IMAP `AUTHENTICATE PLAIN`, SMTP `AUTH PLAIN` or `AUTH LOGIN`); other passwords sign in exactly as before.
 
 ### 8 December 2026: 300 drafts a day on Pro, stars in Sina Mail
 

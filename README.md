@@ -19,12 +19,11 @@ This public repository contains documentation and registry metadata, not the hos
 
 ## What's new
 
-8 December 2026: **300 drafts a day on Pro** and **stars in Sina Mail**. 7 December: **sender name**, **limits against spam** and **ChatGPT plugin 0.8.0**. Full notes, earlier updates and the status of work in progress are in the [changelog](CHANGELOG.md).
+12 December 2026: **passwords with accents and symbols**. Full notes, earlier updates and the status of work in progress are in the [changelog](CHANGELOG.md).
 
-- **Stars in Sina Mail:** Sina Mail's web page and app show only stars set in Sina Mail. When an AI stars or unstars an email in a Sina mailbox, `mark_emails` sets the star for other mail apps and its result says it does not show in Sina Mail; read and unread show there as usual.
-- **Sender name:** give each mailbox a name under Send email → Mailbox sending settings in the dashboard, and recipients see "Your Name <your address>" instead of the address alone. The confirmation dialog in your AI app, the ChatGPT confirmation card, the review page and the copy in your Sent folder all show it. For IMAP mailboxes such as QQ Mail, 163, Aliyun and Tencent Exmail; Gmail and Microsoft mailboxes use the account's own name.
-- **Limits against spam:** each account sends to at most 100 recipients in any 24 hours (To, Cc and Bcc all count), 30 during its first 7 days, and an AI prepares at most 100 drafts in 24 hours (300 on Pro). At a limit, your AI is told which one and when the email can be sent. A mailbox with 5 bounced emails within 24 hours pauses sending until the owner checks the recipients and chooses **Resume sending** in the dashboard; receiving is not affected. `get_sending_status` reports `sending_limit` and `sending_paused`.
-- **Organize email in ChatGPT:** version 0.8.0 of the InboxMCP plugin is published in the ChatGPT plugin directory. ChatGPT marks emails read or unread and stars them in your mailbox (`mark_emails`), for example to star an invoice or mark handled mail read. New ChatGPT connections include the `email:organize` permission; an older connection without it reconnects once.
+- **Passwords with accents and symbols:** an IMAP mailbox whose password contains characters such as ä, ö, ü, ß, § or € now connects, and InboxMCP signs in with it to collect, search and send mail. Before, adding such a mailbox stopped with "IMAP connection failed".
+
+Earlier, 8 December: **300 drafts a day on Pro** and **stars in Sina Mail**; 7 December: **sender name**, **limits against spam** and **ChatGPT plugin 0.8.0** (organize email in ChatGPT).
 
 Earlier, 6 December: **organize email** (server 0.8.0): with the new `email:organize` permission, `mark_emails` marks emails read or unread and stars or unstars them; sending and organizing start ticked on the consent page; refunds within 7 days (monthly) or 14 days (annual).
 
