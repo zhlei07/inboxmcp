@@ -19,11 +19,13 @@ This public repository contains documentation and registry metadata, not the hos
 
 ## What's new
 
-12 December 2026: **passwords with accents and symbols**. Full notes, earlier updates and the status of work in progress are in the [changelog](CHANGELOG.md).
+13 December 2026: **files your AI makes, up to 10 MB**, **check each file in the chat** and **other From addresses** (server 0.9.0). Full notes, earlier updates and the status of work in progress are in the [changelog](CHANGELOG.md).
 
-- **Passwords with accents and symbols:** an IMAP mailbox whose password contains characters such as ä, ö, ü, ß, § or € now connects, and InboxMCP signs in with it to collect, search and send mail. Before, adding such a mailbox stopped with "IMAP connection failed".
+- **Files your AI makes, up to 10 MB:** `create_attachment_upload` gives your AI a one-time upload link; an AI that runs commands, such as Claude Code, Cursor or Grok Bot, uploads the file it made (a quote, a report, a spreadsheet) and attaches it with `upload_id`.
+- **Check each file in the chat:** when you confirm an email in your AI chat, every attached file is listed with its name, size and a link to open it (signed in to InboxMCP), and files your AI made are confirmed right there too. The confirmation is shown in the email's language: a Chinese email gets a Chinese confirmation.
+- **Other From addresses:** add an address such as sales@yourcompany.com to a mailbox under Send email, enter the code InboxMCP emails to it, and your AI can send an email from it: `get_sending_status` lists it in `from_aliases` and `prepare_email_draft` takes `from_address` (mailboxes connected with an IMAP login).
 
-Earlier, 8 December: **300 drafts a day on Pro** and **stars in Sina Mail**; 7 December: **sender name**, **limits against spam** and **ChatGPT plugin 0.8.0** (organize email in ChatGPT).
+Earlier, 12 December: **passwords with accents and symbols**; 8 December: **300 drafts a day on Pro** and **stars in Sina Mail**; 7 December: **sender name**, **limits against spam** and **ChatGPT plugin 0.8.0** (organize email in ChatGPT).
 
 Earlier, 6 December: **organize email** (server 0.8.0): with the new `email:organize` permission, `mark_emails` marks emails read or unread and stars or unstars them; sending and organizing start ticked on the consent page; refunds within 7 days (monthly) or 14 days (annual).
 

@@ -1,8 +1,8 @@
 # What's new and feature status
 
-InboxMCP is a hosted service, so updates reach every account when they are deployed; there is nothing to install or upgrade. The MCP server reports version **0.8.0** since 6 December (0.7.0 from 3 December, 0.6.1 from 26 November, 0.6.0 from 24 November; the changes between 10 October and then were deployed under 0.4.0). This repository holds documentation only, not the server's source code.
+InboxMCP is a hosted service, so updates reach every account when they are deployed; there is nothing to install or upgrade. The MCP server reports version **0.9.0** since 13 December (0.8.0 from 6 December, 0.7.0 from 3 December, 0.6.1 from 26 November, 0.6.0 from 24 November; the changes between 10 October and then were deployed under 0.4.0). This repository holds documentation only, not the server's source code.
 
-Status checked **12 December 2026**; the ChatGPT plugin's review state was checked on 7 December, other platform and directory review states on 24 November. Platform and directory review states keep the date of their last recorded check. Nothing here implies approval or endorsement by a platform.
+Status checked **13 December 2026**; the ChatGPT plugin's review state was checked on 7 December, other platform and directory review states on 24 November. Platform and directory review states keep the date of their last recorded check. Nothing here implies approval or endorsement by a platform.
 
 ## Feature status
 
@@ -68,6 +68,9 @@ Status checked **12 December 2026**; the ChatGPT plugin's review state was check
 | Refund policy | 6 Dec | Monthly payments (and 1- or 6-month prepaid periods) refunded in full on request within 7 days, annual payments (and 12-month prepaid periods) within 14 days. |
 | Paced sign-ins for NetEase mail | 4 Dec | At most two connections at a time to a 163, 126, yeah.net, 188 or NetEase business mailbox. After a mail server refuses a sign-in, InboxMCP waits a minute before signing in to that mailbox again; a sign-in refused for signing in too often is reported as `login_throttled`, with a retry time, not as a changed password. |
 | Passwords with accents and symbols | 12 Dec | An IMAP mailbox whose password contains characters such as ä, ö, ü, ß, § or € connects, and InboxMCP signs in with it to collect, search and send mail. |
+| Files your AI makes, up to 10 MB (server 0.9.0) | 13 Dec | `create_attachment_upload` returns a one-time upload link (one PUT, up to 10 MB, valid for an hour) and a ready `curl -T` command; `prepare_email_draft` attaches the file with `{"upload_id": ...}`. 26 tools. |
+| Check each file in the chat | 13 Dec | The confirmation in the AI chat lists every attached file with its name, size and a link the signed-in owner opens; the ChatGPT card has an Open button per file. Files the AI made are confirmed there too. The confirmation follows the email's language. |
+| Other From addresses | 13 Dec | Addresses the owner adds to an IMAP mailbox and verifies with an emailed code; `get_sending_status` lists them in `from_aliases`, and `prepare_email_draft` sends one email from one with `from_address`. Up to 10 per mailbox. |
 
 ### In progress or waiting on a platform
 
@@ -87,6 +90,13 @@ Status checked **12 December 2026**; the ChatGPT plugin's review state was check
 POP3, attachment analysis (your AI can download an attachment of up to 5 MB), arbitrary sender addresses and autonomous sending without owner confirmation.
 
 ## Release notes
+
+### 13 December 2026 (server version 0.9.0): files your AI makes, files in the chat confirmation, other From addresses
+
+- **Files your AI makes, up to 10 MB.** New tool `create_attachment_upload`: your AI names the file and gets a one-time upload link and a ready `curl -T` command. It sends the file with one PUT (up to 10 MB; the link works once and for an hour), then passes `{"upload_id": ...}` in `prepare_email_draft`'s `attachments`. The file never passes through the chat as base64, so AIs that run commands, such as Claude Code, Cursor and Grok Bot, attach quotes, reports and spreadsheets they made. A file must be what its name says: a `.pdf` must be a PDF.
+- **Check each file in the chat.** When you confirm an email in your AI chat, the confirmation lists every attached file as "name · size · where it came from" with a link to open it; signed in to InboxMCP, the link downloads the file. Files your AI made are now confirmed in the chat like files from earlier emails. On the ChatGPT card each file has an Open button.
+- **The confirmation in the email's language.** A Chinese email gets its confirmation in Chinese, other emails in English. In Claude Code the question fits in its first lines and says which keys accept it; the email itself is shown line by line below.
+- **Other From addresses.** Under Send email → mailbox options, add an address such as sales@yourcompany.com to an IMAP mailbox. InboxMCP emails a 6-digit code to it through the mailbox's own login; enter the code and the address is verified. `get_sending_status` lists verified addresses in `from_aliases`, and `prepare_email_draft` takes `from_address` to send one email from one of them; the From address is shown wherever the owner confirms. Bounces still come back to the mailbox itself. Up to 10 addresses per mailbox.
 
 ### 12 December 2026: passwords with accents and symbols
 
