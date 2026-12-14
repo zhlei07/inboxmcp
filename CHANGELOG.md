@@ -73,6 +73,7 @@ Status checked **14 December 2026**; the ChatGPT plugin's review state was check
 | Other From addresses | 13 Dec | Addresses the owner adds to an IMAP mailbox and verifies with an emailed code; `get_sending_status` lists them in `from_aliases`, and `prepare_email_draft` sends one email from one with `from_address`. Up to 10 per mailbox. |
 | Clearer QQ, 163, Exmail and Gmail codes | 14 Dec | A refused login names where that provider issues the right code: QQ 生成授权码, NetEase 新增授权密码 or Mail Master, the Exmail client-specific password, the Gmail app password. |
 | Connect ChatGPT or Grok Bot before adding a mailbox | 14 Dec | **Connect now, add a mailbox later** on the sign-in page, for an account with no mailbox yet. The connection reads nothing until the owner adds a mailbox and ticks it for that connection; until then the AI gets owner action `add_mailbox` with the dashboard link. |
+| Confirmation card in Claude Duet | 14 Dec | In Claude Duet `send_email` shows the exact email on a card in the conversation (From, To, subject, text, files); **Send** confirms it, and the card shows the undo countdown and the result. `confirm_email_send` is called only by the card. |
 
 ### In progress or waiting on a platform
 
@@ -92,6 +93,10 @@ Status checked **14 December 2026**; the ChatGPT plugin's review state was check
 POP3, attachment analysis (your AI can download an attachment of up to 5 MB), arbitrary sender addresses and autonomous sending without owner confirmation.
 
 ## Release notes
+
+### 14 December 2026: the confirmation card in Claude Duet
+
+- **Confirm emails on a card in Claude Duet.** When your AI in Claude Duet calls `send_email`, the exact email shows on InboxMCP's card in the conversation: From, To, Cc, subject, text and each file with an Open button. **Send** on the card confirms it (`approved_via: client_card`); the card shows the undo countdown, **Undo**, and the result. It is the card ChatGPT has shown since 24 November.
 
 ### 14 December 2026: connect first, add a mailbox later; clearer QQ and 163 codes
 

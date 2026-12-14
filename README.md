@@ -19,8 +19,9 @@ This public repository contains documentation and registry metadata, not the hos
 
 ## What's new
 
-14 December 2026: **connect ChatGPT or Grok Bot first, add a mailbox later** and **clearer QQ and 163 codes**. Full notes, earlier updates and the status of work in progress are in the [changelog](CHANGELOG.md).
+14 December 2026: **the confirmation card in Claude Duet**, **connect ChatGPT or Grok Bot first, add a mailbox later** and **clearer QQ and 163 codes**. Full notes, earlier updates and the status of work in progress are in the [changelog](CHANGELOG.md).
 
+- **The confirmation card in Claude Duet:** when your AI in Claude Duet calls `send_email`, the exact email shows on a card in the conversation: From, To, subject, text and files. **Send** on the card confirms it, and the card shows the undo countdown and the result. It is the card ChatGPT shows.
 - **Connect first, add a mailbox later:** with no mailbox in InboxMCP yet, choose **Connect now, add a mailbox later** on the sign-in page that ChatGPT or Grok Bot opens. The connection completes right away, and `list_mailboxes` and `get_email_monitor_state` give your AI the add-mailbox link (owner action `add_mailbox`). Add your mailbox, tick it for that AI once (InboxMCP asks right after you add it), and your AI reads it from its next request.
 - **Clearer QQ, 163, Exmail and Gmail codes:** when a provider refuses the code, InboxMCP says where that provider issues the right one: QQ Settings → Account & security → Security settings → 生成授权码; NetEase 163/126 Settings → POP3/SMTP/IMAP → 新增授权密码 (on a phone, NetEase Mail Master); the Tencent Exmail client-specific password; the Gmail app password. The sign-in page's QQ and 163 steps follow the same paths.
 
