@@ -56,7 +56,7 @@ InboxMCP collects new mail from the mailboxes you connect and makes authorized m
 - **Mailbox-scoped authorization.** Choose the mailboxes each AI connection may access through OAuth with PKCE. New mailboxes are not added to old grants automatically. A connection stays authorized while it is used at least once every 30 days; an idle one must reconnect.
 - **Built-in progress for each connection.** With `consumer-state:write` granted at consent, each AI connection has its own checkpoint and batch acknowledgements in InboxMCP. No Notion page or external state file is needed. Completed events are tracked; unfinished events remain pending. A failure between analysis and acknowledgement can still cause repeated processing.
 - **Useful context.** Batch results include saved preferences and an InboxMCP view link for each mail record. Incomplete or unavailable messages are identified rather than presented as complete.
-- **Optional replies.** The AI prepares a draft, in plain or formatted text and with optional attachments; you review the exact email and confirm it, in InboxMCP, on a card in ChatGPT, or in your AI app's own confirmation dialog, such as Claude's or Cursor's. Sent mail lands in your Sent folder, and each confirmation is followed by a short undo window.
+- **Optional replies.** The AI prepares a draft, in plain or formatted text and with optional attachments; you review the exact email and confirm it, in InboxMCP, on a card in ChatGPT, or in your AI app's own confirmation dialog, such as Claude's or Cursor's. Sent mail lands in your Sent folder, and each confirmation is followed by a short undo window. Files your AI makes, up to 10 MB, go up through a one-time upload link (`create_attachment_upload`). When you confirm in the conversation, each file shows its name, size and a link to open it, and the confirmation is shown in the email's language.
 - **Protection from instructions in email.** Text an email hides from people (hidden HTML and invisible characters) is removed before your AI reads it. Wording aimed at AI assistants is flagged in `security_flags`, so your AI does not follow it and tells you. Nothing is blocked or hidden from you.
 - **Protected stored data.** Mailbox credentials, webhook keys, bodies, drafts and saved preferences are encrypted at rest. This is not end-to-end encryption; the service decrypts data to perform authorized work. Mail retention defaults to 30 days.
 
@@ -129,7 +129,7 @@ See the [website integration status](https://inboxmcp.ai/?utm_source=github&utm_
 
 Since 10 October, anonymous `initialize` receives the OAuth challenge, so clients start sign-in at connect time. Since 13 October, recognised directory health checks receive the static handshake instead. Anonymous `ping` and `tools/list` return static metadata only, and anonymous resource/prompt listings are empty. All actual tool calls require OAuth and mailbox-scoped user authorization. A directory health check does not need access to the publisher's personal or company mailboxes. Every customer connects and authorizes their own mailboxes.
 
-## Twenty-four MCP tools
+## Twenty-six MCP tools
 
 Tool names may be namespaced by the client. Discover actual schemas before calling them.
 
@@ -150,6 +150,7 @@ Tool names may be namespaced by the client. Discover actual schemas before calli
 | `list_consumer_receipts` | This connection's own completed events, newest first, without email bodies; requires `email:read` |
 | `report_email_decision` | Legacy optional receipt: records notify/digest/silent and stops remaining legacy/Grok delivery for that event; requires `decisions:write` |
 | `get_sending_status` | Read authorized mailboxes' outgoing setup without credentials |
+| `create_attachment_upload` | Give the AI a one-time upload link (one PUT, up to 10 MB, valid for an hour) for a file it made; the draft then attaches it with `upload_id`; requires `email:send`, does not send |
 | `prepare_email_draft` | Create a draft for owner review: plain text or Markdown, optional attachments from earlier emails or small files, the mailbox's sender name and signature and reply threading; requires `email:send`, does not send |
 | `get_email_draft` | Read this connection's draft and status, including the undo time, the Sent copy, attachments and bounce reports; requires `email:send` |
 | `cancel_email_send` | Stop a confirmed email during its undo window; it returns to awaiting confirmation; requires `email:send` |
