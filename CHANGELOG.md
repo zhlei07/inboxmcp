@@ -2,7 +2,7 @@
 
 InboxMCP is a hosted service, so updates reach every account when they are deployed; there is nothing to install or upgrade. The MCP server reports version **0.9.0** since 13 December (0.8.0 from 6 December, 0.7.0 from 3 December, 0.6.1 from 26 November, 0.6.0 from 24 November; the changes between 10 October and then were deployed under 0.4.0). This repository holds documentation only, not the server's source code.
 
-Status checked **13 December 2026**; the ChatGPT plugin's review state was checked on 7 December, other platform and directory review states on 24 November. Platform and directory review states keep the date of their last recorded check. Nothing here implies approval or endorsement by a platform.
+Status checked **14 December 2026**; the ChatGPT plugin's review state was checked on 7 December, other platform and directory review states on 24 November. Platform and directory review states keep the date of their last recorded check. Nothing here implies approval or endorsement by a platform.
 
 ## Feature status
 
@@ -71,6 +71,8 @@ Status checked **13 December 2026**; the ChatGPT plugin's review state was check
 | Files your AI makes, up to 10 MB (server 0.9.0) | 13 Dec | `create_attachment_upload` returns a one-time upload link (one PUT, up to 10 MB, valid for an hour) and a ready `curl -T` command; `prepare_email_draft` attaches the file with `{"upload_id": ...}`. 26 tools. |
 | Check each file in the chat | 13 Dec | The confirmation in the AI chat lists every attached file with its name, size and a link the signed-in owner opens; the ChatGPT card has an Open button per file. Files the AI made are confirmed there too. The confirmation follows the email's language. |
 | Other From addresses | 13 Dec | Addresses the owner adds to an IMAP mailbox and verifies with an emailed code; `get_sending_status` lists them in `from_aliases`, and `prepare_email_draft` sends one email from one with `from_address`. Up to 10 per mailbox. |
+| Clearer QQ, 163, Exmail and Gmail codes | 14 Dec | A refused login names where that provider issues the right code: QQ 生成授权码, NetEase 新增授权密码 or Mail Master, the Exmail client-specific password, the Gmail app password. |
+| Connect ChatGPT or Grok Bot before adding a mailbox | 14 Dec | **Connect now, add a mailbox later** on the sign-in page, for an account with no mailbox yet. The connection reads nothing until the owner adds a mailbox and ticks it for that connection; until then the AI gets owner action `add_mailbox` with the dashboard link. |
 
 ### In progress or waiting on a platform
 
@@ -90,6 +92,11 @@ Status checked **13 December 2026**; the ChatGPT plugin's review state was check
 POP3, attachment analysis (your AI can download an attachment of up to 5 MB), arbitrary sender addresses and autonomous sending without owner confirmation.
 
 ## Release notes
+
+### 14 December 2026: connect first, add a mailbox later; clearer QQ and 163 codes
+
+- **Connect ChatGPT or Grok Bot before adding a mailbox.** When an account has no mailbox yet, the sign-in page that ChatGPT or Grok Bot opens offers **Connect now, add a mailbox later**. The connection completes with the permissions the owner ticked and reads no mail yet. `list_mailboxes` and `get_email_monitor_state` return the owner action `add_mailbox` with the dashboard link (`/app#mailboxes-card`), flagged `notify_owner` so the AI passes it on. After adding a mailbox, InboxMCP asks which AI connections may read it; once the owner ticks this connection, the AI reads that mailbox from its next request, and as the account's first connection its first check also includes recent mail. Grok Bot signs in through Cursor's hosted callback, so Cursor gets the same option.
+- **Clearer QQ, 163, Exmail and Gmail codes.** When QQ Mail, NetEase 163/126/Yeah, Tencent Exmail or Gmail refuses the code, the message names where that provider issues the right one: QQ Settings → Account & security → Security settings → 开启服务 / 生成授权码 (16 characters; a QQ password change invalidates it); NetEase Settings → POP3/SMTP/IMAP → 新增授权密码, or NetEase Mail Master on a phone; the Exmail client-specific password or the company administrator; the Gmail app password. The sign-in page's QQ and NetEase steps use the same paths.
 
 ### 13 December 2026 (server version 0.9.0): files your AI makes, files in the chat confirmation, other From addresses
 
