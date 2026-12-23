@@ -18,11 +18,11 @@ Connect your existing mailboxes to your own AI assistant. It reads and watches y
 
 ## What's new
 
-14 December 2026: **the confirmation card in Claude Duet**, **connect ChatGPT or Grok Bot first, add a mailbox later** and **clearer QQ and 163 codes**. Full notes, earlier updates and work in progress are in the [changelog](CHANGELOG.md).
+23 December 2026: **one-step confirmation in Claude Code**. Full notes, earlier updates and work in progress are in the [changelog](CHANGELOG.md).
 
-- **The confirmation card in Claude Duet:** when your AI in Claude Duet sends an email through InboxMCP, the exact email shows on a card in the conversation: From, To, subject, text and files. Press **Send** and it goes out; the card shows the undo countdown and the result. It is the card ChatGPT shows.
-- **Connect first, add a mailbox later:** with no mailbox in InboxMCP yet, choose **Connect now, add a mailbox later** on the sign-in page that ChatGPT or Grok Bot opens. Your AI gets the link to add one; add your mailbox, tick it for that AI once (InboxMCP asks right after you add it), and your AI reads it from its next request.
-- **Clearer QQ, 163, Exmail and Gmail codes:** when a provider refuses the code, InboxMCP says where that provider issues the right one: QQ Settings → Account & security → Security settings → 生成授权码; NetEase 163/126 Settings → POP3/SMTP/IMAP → 新增授权密码 (on a phone, NetEase Mail Master); the Tencent Exmail client-specific password; the Gmail app password. The sign-in page's QQ and 163 steps show the same paths.
+- **One-step confirmation in Claude Code:** when your AI in Claude Code in a terminal sends an email through InboxMCP, a three-line summary says how many people get it and how many files it carries, then who they are and the subject. Press **←** then **Enter** and it goes out exactly as drafted. Your AI shows you the whole email in the chat first.
+
+Earlier, 14 December: **the confirmation card in Claude Duet**, **connect ChatGPT or Grok Bot first, add a mailbox later** and **clearer QQ and 163 codes**.
 
 Earlier, 13 December: **files your AI makes, up to 10 MB**, **check each file in the chat** and **other From addresses** (server 0.9.0); 12 December: **passwords with accents and symbols**; 8 December: **300 drafts a day on Pro** and **stars in Sina Mail**; 7 December: **sender name**, **limits against spam** and **ChatGPT plugin 0.8.0** (organize email in ChatGPT).
 

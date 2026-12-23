@@ -2,7 +2,7 @@
 
 InboxMCP is a hosted service: every update reaches every account as soon as it is live, with nothing to install or upgrade. The current server version is **0.9.0** (13 December 2026). This repository holds InboxMCP's documentation.
 
-Status checked **15 December 2026**. Platform and directory reviews keep the date of their last check. Nothing here implies approval or endorsement by a platform.
+Status checked **23 December 2026**. Platform and directory reviews keep the date of their last check. Nothing here implies approval or endorsement by a platform.
 
 ## Feature status
 
@@ -71,6 +71,7 @@ Status checked **15 December 2026**. Platform and directory reviews keep the dat
 | Clearer QQ, 163, Exmail and Gmail codes | 14 Dec | When a code is refused, InboxMCP says where to get the right one: QQ 生成授权码, NetEase 新增授权密码 or Mail Master, the Exmail client-specific password, the Gmail app password. |
 | Connect first, add a mailbox later | 14 Dec | ChatGPT and Grok Bot can connect before you add a mailbox: choose **Connect now, add a mailbox later** on the sign-in page. |
 | Confirmation card in Claude Duet | 14 Dec | The exact email shows on a card in your Claude Duet conversation; press **Send** and it goes out. |
+| One-step confirmation in Claude Code | 23 Dec | In Claude Code in a terminal, a three-line summary shows how many people and files each email has; press **←** then **Enter** and it goes out. |
 
 ### In progress or waiting on a platform
 
@@ -89,6 +90,10 @@ Status checked **15 December 2026**. Platform and directory reviews keep the dat
 POP3, attachment analysis (your AI can download an attachment of up to 5 MB), sending from addresses you have not added and verified, and sending without your confirmation.
 
 ## Release notes
+
+### 23 December 2026: one-step confirmation in Claude Code
+
+- **One-step confirmation in Claude Code.** When your AI in Claude Code in a terminal sends an email through InboxMCP, a three-line summary shows how many people get it and how many files it carries, then the addresses, subject, files and length. Press **←** then **Enter** and it goes out exactly as drafted; **Esc** keeps it unsent. Your AI shows you the whole email in the chat before it asks.
 
 ### 14 December 2026: confirm on a card in Claude Duet
 
